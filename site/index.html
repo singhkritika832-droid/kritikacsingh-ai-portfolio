@@ -34,27 +34,24 @@
         </div>
       </section>
 
-      <div class="feature slab slab-proofroom">
+      <a class="feature slab slab-proofroom" href="proofroom.html">
         <div class="shot">
-          <div class="live" data-proofroom="proofroom/review.html" data-width="1440" data-height="1180" data-min-width="640"
-               data-title="Proofroom review workspace, live prototype">
-            <img src="img/proofroom-workspace.webp" width="2400" height="1967"
-                 alt="Proofroom review workspace: a film frame of two figures on a cliff at golden hour, a timeline with AI-detected changes, and an Assist panel with tags, version changes and suggested reviewers.">
-          </div>
-          <p class="live-hint" data-live-hint hidden>Live prototype. Click a change, confirm the uncertain tag or accept a reviewer.</p>
+          <video data-motion src="media/proofroom-review.mp4" poster="img/proofroom-workspace.webp" width="2400" height="1967"
+                 muted playsinline preload="none"
+                 aria-label="Proofroom review workspace: a film frame of two figures on a cliff at golden hour, a timeline with AI-detected changes, and an Assist panel. The pointer jumps to a change, confirms an uncertain tag, accepts two suggested reviewers and sends the requests."></video>
         </div>
         <div class="feature-meta">
-          <h2><a class="slab-link" href="proofroom.html">Proofroom</a></h2>
+          <h2>Proofroom</h2>
           <span class="tags"><span class="kind">Product</span><span class="kind">AI behaviour</span></span>
           <p>Review software for film and TV teams. The AI tags footage, compares versions and suggests reviewers, and asks before it acts. Recreated from my work as Lead UX Designer at Gravitad.</p>
         </div>
-      </div>
+      </a>
 
       <a class="feature slab slab-hazedawn" href="hazedawn.html">
-        <div class="shot phones three" aria-hidden="true">
-          <img src="img/hazedawn-step1.webp" width="786" height="1704" alt="">
-          <img src="img/hazedawn-step2.webp" width="786" height="1704" alt="">
-          <img src="img/hazedawn-step3.webp" width="786" height="1704" alt="">
+        <div class="shot hz-walk">
+          <video data-motion src="media/hazedawn-walkthrough-screen.mp4" poster="img/hazedawn-walkthrough-screen.webp" width="786" height="1704"
+                 muted playsinline preload="none"
+                 aria-label="Hazedawn walkthrough: filtering the issues dashboard, reporting a structural issue in three steps, and the new report landing at the top of the Open list."></video>
         </div>
         <div class="feature-meta">
           <h2>Hazedawn</h2>
@@ -65,8 +62,11 @@
 
       <a class="feature slab slab-icici" href="icici.html">
         <div class="shot" style="padding:0 clamp(0px,4vw,64px)">
-          <img src="img/icici-login-home.webp" width="2096" height="1266"
-               alt="ICICI Bank's redesigned net banking login on a laptop, with User ID and Mobile Number tabs side by side.">
+          <div class="laptop-motion">
+            <img src="img/icici-login-home.webp" width="2096" height="1266"
+                 alt="ICICI Bank's redesigned net banking login on a laptop, with User ID and Mobile Number tabs side by side. The pointer types a User ID, presses Proceed, and logs in on the password step.">
+            <video data-motion src="media/icici-home.mp4" width="900" height="725" muted playsinline preload="none" aria-hidden="true"></video>
+          </div>
         </div>
         <div class="feature-meta">
           <h2>ICICI Bank</h2>
@@ -77,7 +77,7 @@
 
       <a class="feature slab slab-stuck" href="stuck.html">
         <div class="shot" aria-hidden="true">
-          <img src="img/stuck-card.webp" width="2336" height="1502" alt="">
+          <video data-motion src="media/stuck-card.mp4" poster="img/stuck-card.webp" width="2336" height="1502" muted playsinline preload="none"></video>
         </div>
         <div class="feature-meta">
           <h2>When the AI is stuck</h2>
@@ -125,7 +125,7 @@
     </footer>
   </div>
 
-  <script src="proofroom/js/proofroom-embed.js" defer></script>
+  <script src="motion.js" defer></script>
   <script src="pen.js" defer></script>
 </body>
 </html>

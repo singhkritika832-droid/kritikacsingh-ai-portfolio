@@ -95,17 +95,17 @@
         </div>
       </section>
       <section class="fig" style="padding-top:clamp(32px,5vw,48px)" aria-label="Logging in with a User ID">
-        <div class="strip">
+        <div class="strip" data-motion-group>
           <figure>
-            <div class="plate"><img src="img/icici-uid-1.webp" width="900" height="725" loading="lazy" alt="Login panel with User ID and Mobile Number tabs, an empty User ID field and a disabled Proceed button."></div>
+            <div class="plate"><video data-motion src="media/icici-step1.mp4" poster="img/icici-uid-1.webp" width="900" height="725" muted playsinline preload="none" aria-label="Login panel with User ID and Mobile Number tabs, an empty User ID field and a disabled Proceed button."></video></div>
             <figcaption><span class="step">1</span>Only the User ID. Proceed stays off until there's something to send.</figcaption>
           </figure>
           <figure>
-            <div class="plate"><img src="img/icici-uid-2.webp" width="900" height="725" loading="lazy" alt="The User ID filled in and the Proceed button now active."></div>
+            <div class="plate"><video data-motion src="media/icici-step2.mp4" poster="img/icici-uid-2.webp" width="900" height="725" muted playsinline preload="none" aria-label="The User ID filled in and the Proceed button now active."></video></div>
             <figcaption><span class="step">2</span>Once it's filled, Proceed turns on.</figcaption>
           </figure>
           <figure>
-            <div class="plate"><img src="img/icici-uid-3.webp" width="900" height="725" loading="lazy" alt="Password step showing the customer's name and photo, a masked User ID with Edit, a Show password toggle, a Go directly to menu and a Securely login button."></div>
+            <div class="plate"><video data-motion src="media/icici-step3.mp4" poster="img/icici-uid-3.webp" width="900" height="725" muted playsinline preload="none" aria-label="Password step showing the customer's name and photo, a masked User ID with Edit, a Show password toggle, a Go directly to menu and a Securely login button."></video></div>
             <figcaption><span class="step">3</span>Your name and photo confirm it's your account before you type a password. Choose where to land, then log in.</figcaption>
           </figure>
         </div>
@@ -167,6 +167,7 @@
       <p>Designed and built by me, with Claude and Cursor.</p>
     </footer>
   </div>
+  <script src="motion.js" defer></script>
   <script src="pen.js" defer></script>
 </body>
 </html>

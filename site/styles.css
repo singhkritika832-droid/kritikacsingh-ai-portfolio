@@ -544,17 +544,6 @@ figure.sticky:hover { transform: rotate(0) translateY(-3px); box-shadow: 0 14px 
 .live-hint { margin: 12px 0 0; font-size: var(--step--1); color: var(--muted); }
 .live-hint[hidden] { display: none; }
 
-.slab-proofroom .shot .live { box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 30px 80px rgba(0,0,0,.5); }
-.slab-proofroom .shot .live img { box-shadow: none; border-radius: 0; }
-.slab-proofroom:hover .shot img { transform: none; }
-.slab-proofroom .live-hint { color: var(--slab-muted); }
-.slab-proofroom .feature-meta { position: relative; }
-.slab-link { color: inherit; text-decoration: none; }
-.slab-link::after { content: ""; position: absolute; inset: 0; }
-.slab-link:focus-visible { outline: none; }
-.slab-proofroom .feature-meta:has(.slab-link:focus-visible) { outline: 2px solid var(--slab-line); outline-offset: 6px; border-radius: 4px; }
-.slab-proofroom:hover h2 { text-decoration: none; }
-.slab-proofroom .feature-meta:hover h2 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .12em; }
 
 .tryit {
   display: grid; grid-template-columns: minmax(0, 26rem) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px);
@@ -564,3 +553,33 @@ figure.sticky:hover { transform: rotate(0) translateY(-3px); box-shadow: 0 14px 
 .tryit-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; color: var(--ink); max-width: 34ch; }
 .tryit-steps .label { display: block; color: var(--muted); font-size: var(--step--1); margin-bottom: 4px; }
 @media (max-width: 760px) { .tryit { grid-template-columns: 1fr; max-width: 26rem; } }
+
+/* ---------- Interaction videos (motion.js) ---------- */
+video[data-motion] { display: block; width: 100%; height: auto; }
+.slab .shot video { transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.slab:hover .shot video { transform: translateY(-6px); }
+.slab-proofroom .shot video { border-radius: 10px; box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 24px 60px rgba(40,70,64,.18); }
+.slab-stuck .shot video { border-radius: 12px; box-shadow: 0 0 0 1px rgba(58,58,82,.08), 0 24px 60px rgba(58,58,110,.16); }
+.phones video { border-radius: 28px; box-shadow: 0 0 0 1px rgba(0,0,0,.08); }
+@media (max-width: 760px) {
+}
+
+/* ICICI: the login panel video sits exactly over the panel in the laptop image */
+.laptop-motion { position: relative; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.laptop-motion img { display: block; width: 100%; height: auto; }
+.slab .shot .laptop-motion img, .slab:hover .shot .laptop-motion img, .slab:hover .shot .laptop-motion video { transform: none; }
+.slab:hover .shot .laptop-motion { transform: translateY(-6px); }
+.laptop-motion video[data-motion] { position: absolute; left: 58.826%; top: 13.112%; width: 30.630%; height: auto; }
+@media (prefers-reduced-motion: reduce) {
+  .slab:hover .shot video, .slab:hover .shot .laptop-motion { transform: none; }
+}
+
+/* Hazedawn walkthrough video */
+.hz-walk { display: flex; justify-content: center; }
+.hz-walk video[data-motion] { width: min(100%, 22rem); border-radius: 13.4% / 6.17%; box-shadow: 0 0 0 1px rgba(74,52,38,.12), 0 20px 50px rgba(120,60,20,.14); }
+.walk { display: grid; grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); align-items: center; }
+.walk-video { border-radius: 10px; overflow: hidden; background: #ECEBE4; }
+.walk figcaption { margin-top: 0; }
+.walk-steps { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 16px; color: var(--ink); max-width: 34ch; }
+.walk figcaption p { margin: 0; }
+@media (max-width: 760px) { .walk { grid-template-columns: 1fr; max-width: 24rem; } }
