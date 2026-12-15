@@ -583,3 +583,27 @@ video[data-motion] { display: block; width: 100%; height: auto; }
 .walk-steps { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 16px; color: var(--ink); max-width: 34ch; }
 .walk figcaption p { margin: 0; }
 @media (max-width: 760px) { .walk { grid-template-columns: 1fr; max-width: 24rem; } }
+
+/* ---------- Homepage: projects in a 2x2 grid on wide screens ---------- */
+.work-grid { display: flex; flex-direction: column; }
+@media (min-width: 900px) {
+  .work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 24px); }
+  .work-grid .slab, .work-grid .slab + .slab { margin: 0; padding: clamp(28px, 2.6vw, 40px); }
+  .work-grid .slab .feature-meta { grid-template-columns: 1fr; gap: .6rem; padding-bottom: 24px; }
+  .work-grid .slab .feature-meta .tags { justify-self: start; justify-content: flex-start; }
+  .work-grid .slab .feature-meta h2 { font-size: var(--step-2); }
+  .work-grid .slab .feature-meta p { font-size: var(--step-0); }
+  .work-grid .slab .shot { margin-top: auto; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 12px; padding: 0 !important; }
+  .work-grid .slab-proofroom .shot > video, .work-grid .slab-stuck .shot > video,
+  .work-grid .slab-proofroom .shot > img, .work-grid .slab-stuck .shot > img {
+    width: 100%; height: 100%; object-fit: cover; object-position: top center; border-radius: 12px; }
+  .work-grid .slab-icici .shot { display: flex; align-items: flex-end; border-radius: 0; }
+  .work-grid .slab-icici .laptop-motion { width: 100%; }
+  .work-grid .slab-hazedawn .shot.hz-walk { align-items: flex-start; border-radius: 0; }
+  .work-grid .slab-hazedawn .hz-walk video[data-motion] { width: 48%; }
+}
+
+/* Side-by-side figure pairs on white plates (ICICI) */
+.pair.twin { align-items: start; gap: clamp(16px, 2.5vw, 32px); }
+.pair.twin .plate { background: #fff; }
+.pair.twin figcaption { margin-top: 10px; }
