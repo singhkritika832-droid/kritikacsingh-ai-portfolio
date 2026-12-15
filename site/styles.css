@@ -584,24 +584,48 @@ video[data-motion] { display: block; width: 100%; height: auto; }
 .walk figcaption p { margin: 0; }
 @media (max-width: 760px) { .walk { grid-template-columns: 1fr; max-width: 24rem; } }
 
-/* ---------- Homepage: projects in a 2x2 grid on wide screens ---------- */
-.work-grid { display: flex; flex-direction: column; }
-@media (min-width: 900px) {
-  .work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 24px); }
-  .work-grid .slab, .work-grid .slab + .slab { margin: 0; padding: clamp(28px, 2.6vw, 40px); }
-  .work-grid .slab .feature-meta { grid-template-columns: 1fr; gap: .6rem; padding-bottom: 24px; }
-  .work-grid .slab .feature-meta .tags { justify-self: start; justify-content: flex-start; }
-  .work-grid .slab .feature-meta h2 { font-size: var(--step-2); }
-  .work-grid .slab .feature-meta p { font-size: var(--step-0); }
-  .work-grid .slab .shot { margin-top: auto; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 12px; padding: 0 !important; }
-  .work-grid .slab-proofroom .shot > video, .work-grid .slab-stuck .shot > video,
-  .work-grid .slab-proofroom .shot > img, .work-grid .slab-stuck .shot > img {
-    width: 100%; height: 100%; object-fit: cover; object-position: top center; border-radius: 12px; }
-  .work-grid .slab-icici .shot { display: flex; align-items: flex-end; border-radius: 0; }
-  .work-grid .slab-icici .laptop-motion { width: 100%; }
-  .work-grid .slab-hazedawn .shot.hz-walk { align-items: flex-start; border-radius: 0; }
-  .work-grid .slab-hazedawn .hz-walk video[data-motion] { width: 48%; }
+/* ---------- Homepage: projects in one horizontal row ---------- */
+.work-row {
+  display: flex; gap: clamp(14px, 1.8vw, 24px);
+  overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scrollbar-width: none;
+  margin-inline: calc(50% - 50vw); padding-inline: calc(50vw - 50%);
+  padding-block: 4px 8px; cursor: grab;
 }
+.work-row::-webkit-scrollbar { display: none; }
+.work-row.dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+.work-row.dragging .slab { pointer-events: none; }
+.work-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.work-row .slab, .work-row .slab + .slab {
+  flex: 0 0 min(76vw, 1000px); margin: 0; scroll-snap-align: start;
+  padding: clamp(24px, 3vw, 44px); display: flex; flex-direction: column;
+}
+.work-row .slab .feature-meta { padding-bottom: clamp(18px, 2vw, 28px); }
+.work-row .slab .shot { margin-top: auto; height: clamp(220px, 34vw, 440px); overflow: hidden; border-radius: 12px; padding: 0 !important; }
+.work-row .slab-proofroom .shot > video, .work-row .slab-stuck .shot > video,
+.work-row .slab-proofroom .shot > img, .work-row .slab-stuck .shot > img {
+  width: 100%; height: 100%; object-fit: cover; object-position: top center; border-radius: 12px; }
+.work-row .slab-icici .shot { display: flex; justify-content: center; align-items: flex-end; border-radius: 0; }
+.work-row .slab-icici .laptop-motion { height: 100%; width: auto; aspect-ratio: 2096 / 1266; }
+.work-row .slab-icici .laptop-motion img { width: 100%; height: 100%; }
+.work-row .slab-hazedawn .shot.hz-walk { align-items: flex-start; border-radius: 0; }
+.work-row .slab-hazedawn .hz-walk video[data-motion] { width: auto; height: 160%; }
+.work-row .slab:hover .shot video, .work-row .slab:hover .shot img { transform: none; }
+
+.row-nav { display: flex; align-items: center; gap: 10px; justify-content: flex-end; margin-top: 18px; color: var(--muted); font-size: var(--step--1); }
+.row-hint { margin-right: auto; }
+.row-count { font-variant-numeric: tabular-nums; margin-right: 6px; }
+.row-btn {
+  width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--rule); background: #fff;
+  color: var(--ink-strong); font-size: 18px; cursor: pointer; transition: background .2s, border-color .2s;
+}
+.row-btn:hover:not(:disabled) { background: var(--baby-soft); border-color: var(--baby); }
+.row-btn:disabled { opacity: .35; cursor: default; }
+@media (max-width: 760px) {
+  .work-row .slab, .work-row .slab + .slab { flex-basis: 86vw; }
+  .row-hint { display: none; }
+}
+@media (hover: none) { .work-row { cursor: auto; } }
 
 /* Side-by-side figure pairs on white plates (ICICI) */
 .pair.twin { align-items: start; gap: clamp(16px, 2.5vw, 32px); }
