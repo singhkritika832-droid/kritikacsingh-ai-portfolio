@@ -608,13 +608,19 @@ video[data-motion] { display: block; width: 100%; height: auto; }
 .work-row .slab-icici .shot { display: flex; justify-content: center; align-items: flex-end; border-radius: 0; }
 .work-row .slab-icici .laptop-motion { height: 100%; width: auto; aspect-ratio: 2096 / 1266; }
 .work-row .slab-icici .laptop-motion img { width: 100%; height: 100%; }
-.work-row .slab-hazedawn .shot.hz-walk { align-items: flex-start; border-radius: 0; }
-.work-row .slab-hazedawn .hz-walk video[data-motion] { width: auto; height: 160%; }
+.work-row .slab.slab-hazedawn { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: clamp(24px, 4vw, 56px); align-items: start; }
+.work-row .slab-hazedawn .feature-meta { grid-template-columns: 1fr; justify-items: start; gap: .7rem; padding-bottom: 0; }
+.work-row .slab-hazedawn .feature-meta .tags { justify-self: start; justify-content: flex-start; }
+.work-row .slab-hazedawn .shot.hz-walk {
+  margin: 0; overflow: visible; border-radius: 0; align-self: center;
+  height: calc(clamp(220px, 34vw, 440px) + clamp(110px, 11vw, 160px));
+}
+.work-row .slab-hazedawn .hz-walk video[data-motion] { width: auto; height: 100%; }
 .work-row .slab:hover .shot video, .work-row .slab:hover .shot img { transform: none; }
 
 .row-nav { display: flex; align-items: center; gap: 10px; justify-content: flex-end; margin-top: 18px; color: var(--muted); font-size: var(--step--1); }
 .row-hint { margin-right: auto; }
-.row-count { font-variant-numeric: tabular-nums; margin-right: 6px; }
+.row-count { font-variant-numeric: tabular-nums; margin-right: 6px; white-space: nowrap; }
 .row-btn {
   width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--rule); background: #fff;
   color: var(--ink-strong); font-size: 18px; cursor: pointer; transition: background .2s, border-color .2s;
@@ -623,8 +629,25 @@ video[data-motion] { display: block; width: 100%; height: auto; }
 .row-btn:disabled { opacity: .35; cursor: default; }
 @media (max-width: 760px) {
   .work-row .slab, .work-row .slab + .slab { flex-basis: 86vw; }
-  .row-hint { display: none; }
+  .work-row .slab.slab-hazedawn { grid-template-columns: 1fr; row-gap: 18px; }
+  .work-row .slab-hazedawn .shot.hz-walk { height: 330px; justify-self: center; }
+  .row-hint .swipe-label { display: none; }
+  .row-hint::before { content: "Swipe"; }
 }
+
+/* Swipe cue under the row */
+.row-hint { display: inline-flex; align-items: center; gap: 10px; }
+.row-hint .swipe-line { position: relative; width: 56px; height: 2px; border-radius: 2px; background: var(--rule); overflow: hidden; }
+.row-hint .swipe-line::after {
+  content: ""; position: absolute; inset: 0; width: 40%; border-radius: 2px; background: var(--accent);
+  animation: swipe-cue 1.8s ease-in-out infinite;
+}
+@keyframes swipe-cue { 0% { transform: translateX(-100%); } 70%, 100% { transform: translateX(260%); } }
+@media (prefers-reduced-motion: reduce) { .row-hint .swipe-line::after { animation: none; transform: translateX(60%); } }
+
+/* Tighter spacing around the row */
+.intro-side { padding-bottom: clamp(40px, 5vw, 72px); }
+.row-nav + .section { padding-top: clamp(56px, 7vw, 96px); }
 @media (hover: none) { .work-row { cursor: auto; } }
 
 /* Side-by-side figure pairs on white plates (ICICI) */
