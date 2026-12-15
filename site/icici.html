@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ICICI Bank, a login designed around forgetting — Kritika Singh</title>
+  <title>ICICI Bank, a login designed around forgetting login details — Kritika Singh</title>
   <meta name="description" content="Redesigning ICICI Bank's net banking login and verification around recovery: verification completion rose from 60% to 82%.">
   <meta property="og:title" content="ICICI Bank — Kritika Singh">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -25,7 +25,7 @@
     <main>
       <header class="cs-head">
         <p class="project">ICICI Bank</p>
-        <h1>Designing a bank login around forgetting.</h1>
+        <h1>Designing a bank login around forgetting login details.</h1>
         <dl class="facts">
           <div><dt>Role</dt><dd>UX Designer at Sparklin Innovation, for ICICI Bank</dd></div>
           <div><dt>When</dt><dd>2022, three months</dd></div>
@@ -95,17 +95,17 @@
         </div>
       </section>
       <section class="fig" style="padding-top:clamp(32px,5vw,48px)" aria-label="Logging in with a User ID">
-        <div class="strip">
+        <div class="strip" data-motion-group>
           <figure>
-            <div class="plate"><img src="img/icici-uid-1.webp" width="900" height="725" loading="lazy" alt="Login panel with User ID and Mobile Number tabs, an empty User ID field and a disabled Proceed button."></div>
+            <div class="plate"><video data-motion src="media/icici-step1.mp4" poster="img/icici-uid-1.webp" width="900" height="725" muted playsinline preload="none" aria-label="Login panel with User ID and Mobile Number tabs, an empty User ID field and a disabled Proceed button."></video></div>
             <figcaption><span class="step">1</span>Only the User ID. Proceed stays off until there's something to send.</figcaption>
           </figure>
           <figure>
-            <div class="plate"><img src="img/icici-uid-2.webp" width="900" height="725" loading="lazy" alt="The User ID filled in and the Proceed button now active."></div>
+            <div class="plate"><video data-motion src="media/icici-step2.mp4" poster="img/icici-uid-2.webp" width="900" height="725" muted playsinline preload="none" aria-label="The User ID filled in and the Proceed button now active."></video></div>
             <figcaption><span class="step">2</span>Once it's filled, Proceed turns on.</figcaption>
           </figure>
           <figure>
-            <div class="plate"><img src="img/icici-uid-3.webp" width="900" height="725" loading="lazy" alt="Password step showing the customer's name and photo, a masked User ID with Edit, a Show password toggle, a Go directly to menu and a Securely login button."></div>
+            <div class="plate"><video data-motion src="media/icici-step3.mp4" poster="img/icici-uid-3.webp" width="900" height="725" muted playsinline preload="none" aria-label="Password step showing the customer's name and photo, a masked User ID with Edit, a Show password toggle, a Go directly to menu and a Securely login button."></video></div>
             <figcaption><span class="step">3</span>Your name and photo confirm it's your account before you type a password. Choose where to land, then log in.</figcaption>
           </figure>
         </div>
@@ -154,7 +154,7 @@
 
       <nav class="next" aria-label="More">
         <a href="hazedawn.html">Previous: Hazedawn</a>
-        <a href="/">All work</a>
+        <a href="stuck.html">Next: When the AI is stuck</a>
       </nav>
     </main>
 
@@ -167,6 +167,7 @@
       <p>Designed and built by me, with Claude and Cursor.</p>
     </footer>
   </div>
+  <script src="motion.js" defer></script>
   <script src="pen.js" defer></script>
 </body>
 </html>

@@ -34,21 +34,11 @@
         </div>
       </section>
 
-      <a class="feature slab slab-stuck" href="stuck.html">
-        <div class="shot" aria-hidden="true">
-          <img src="img/stuck-card.webp" width="2336" height="1502" alt="">
-        </div>
-        <div class="feature-meta">
-          <h2>When the AI is stuck</h2>
-          <span class="tags"><span class="kind">Concept</span><span class="kind">AI behaviour</span></span>
-          <p>A self-initiated concept for Lovable: what an AI app builder should do before a fix, after two failed fixes, and around the parts of your app that already work. With a clickable prototype.</p>
-        </div>
-      </a>
-
       <a class="feature slab slab-proofroom" href="proofroom.html">
         <div class="shot">
-          <img src="img/proofroom-workspace.webp" width="2400" height="1967"
-               alt="Proofroom review workspace: a film frame of two figures on a cliff at golden hour, a timeline with AI-detected changes, and an Assist panel with tags, version changes and suggested reviewers.">
+          <video data-motion src="media/proofroom-review.mp4" poster="img/proofroom-workspace.webp" width="2400" height="1967"
+                 muted playsinline preload="none"
+                 aria-label="Proofroom review workspace: a film frame of two figures on a cliff at golden hour, a timeline with AI-detected changes, and an Assist panel. The pointer jumps to a change, confirms an uncertain tag, accepts two suggested reviewers and sends the requests."></video>
         </div>
         <div class="feature-meta">
           <h2>Proofroom</h2>
@@ -58,10 +48,10 @@
       </a>
 
       <a class="feature slab slab-hazedawn" href="hazedawn.html">
-        <div class="shot phones three" aria-hidden="true">
-          <img src="img/hazedawn-step1.webp" width="786" height="1704" alt="">
-          <img src="img/hazedawn-step2.webp" width="786" height="1704" alt="">
-          <img src="img/hazedawn-step3.webp" width="786" height="1704" alt="">
+        <div class="shot hz-walk">
+          <video data-motion src="media/hazedawn-walkthrough-screen.mp4" poster="img/hazedawn-walkthrough-screen.webp" width="786" height="1704"
+                 muted playsinline preload="none"
+                 aria-label="Hazedawn walkthrough: filtering the issues dashboard, reporting a structural issue in three steps, and the new report landing at the top of the Open list."></video>
         </div>
         <div class="feature-meta">
           <h2>Hazedawn</h2>
@@ -72,13 +62,27 @@
 
       <a class="feature slab slab-icici" href="icici.html">
         <div class="shot" style="padding:0 clamp(0px,4vw,64px)">
-          <img src="img/icici-login-home.webp" width="2096" height="1266"
-               alt="ICICI Bank's redesigned net banking login on a laptop, with User ID and Mobile Number tabs side by side.">
+          <div class="laptop-motion">
+            <img src="img/icici-login-home.webp" width="2096" height="1266"
+                 alt="ICICI Bank's redesigned net banking login on a laptop, with User ID and Mobile Number tabs side by side. The pointer types a User ID, presses Proceed, and logs in on the password step.">
+            <video data-motion src="media/icici-home.mp4" width="900" height="725" muted playsinline preload="none" aria-hidden="true"></video>
+          </div>
         </div>
         <div class="feature-meta">
           <h2>ICICI Bank</h2>
           <span class="tags"><span class="kind">Fintech</span><span class="kind">Design system</span></span>
-          <p>A net banking login for 79M+ customers, redesigned around forgetting. Verification completion rose from 60% to 82%, on a design system I built from scratch.</p>
+          <p>A net banking login for 79M+ customers, redesigned around forgetting login details. Verification completion rose from 60% to 82%, on a design system I built from scratch.</p>
+        </div>
+      </a>
+
+      <a class="feature slab slab-stuck" href="stuck.html">
+        <div class="shot" aria-hidden="true">
+          <video data-motion src="media/stuck-card.mp4" poster="img/stuck-card.webp" width="2336" height="1502" muted playsinline preload="none"></video>
+        </div>
+        <div class="feature-meta">
+          <h2>When the AI is stuck</h2>
+          <span class="tags"><span class="kind">Concept</span><span class="kind">AI behaviour</span></span>
+          <p>A self-initiated concept for Lovable: what an AI app builder should do before a fix, after two failed fixes, and around the parts of your app that already work. With a clickable prototype.</p>
         </div>
       </a>
 
@@ -121,6 +125,7 @@
     </footer>
   </div>
 
+  <script src="motion.js" defer></script>
   <script src="pen.js" defer></script>
 </body>
 </html>

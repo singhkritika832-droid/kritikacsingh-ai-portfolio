@@ -47,22 +47,20 @@
 
       <p class="reframe">Two weeks on site changed the brief. Workers already had phones, so going digital wasn't the problem. Every way of reporting cost them a free hand, good light or a spare minute, and they rarely had all three.</p>
 
-      <figure class="fig">
-        <div class="phones three">
-          <figure>
-            <img src="img/hazedawn-step1.webp" width="786" height="1704" loading="lazy" alt="Step 1: choosing an issue category from large icons, with Continue disabled until one is selected.">
-            <figcaption><span class="step">1</span>Pick a category. Continue unlocks only once you've chosen.</figcaption>
-          </figure>
-          <figure>
-            <img src="img/hazedawn-step2.webp" width="786" height="1704" loading="lazy" alt="Step 2: a photo of the problem with a circle drawn around the exact spot.">
-            <figcaption><span class="step">2</span>Take a photo and circle exactly what's wrong.</figcaption>
-          </figure>
-          <figure>
-            <img src="img/hazedawn-step3.webp" width="786" height="1704" loading="lazy" alt="Step 3: title, location, one-tap priority and a button to record a voice note.">
-            <figcaption><span class="step">3</span>Add details, set priority with one tap, or speak instead of typing.</figcaption>
-          </figure>
+      <figure class="fig walk">
+        <div class="walk-video">
+          <video data-motion src="media/hazedawn-walkthrough.mp4" poster="img/hazedawn-walkthrough.webp" width="720" height="1280"
+                 muted playsinline preload="none"
+                 aria-label="Walkthrough on a phone: the issues dashboard filtered by status, then reporting an issue. Step 1, pick Structural. Step 2, circle the problem on the photo. Step 3, set High priority, play the voice note and send. The report lands at the top of the Open list."></video>
         </div>
-        <figcaption>The whole report takes under a minute, and each screen asks for one decision.</figcaption>
+        <figcaption>
+          <ol class="walk-steps">
+            <li><span class="step">1</span>Pick a category. Continue unlocks only once you've chosen.</li>
+            <li><span class="step">2</span>Take a photo and circle exactly what's wrong.</li>
+            <li><span class="step">3</span>Add details, set priority with one tap, or speak instead of typing.</li>
+          </ol>
+          <p>The whole report takes under a minute, and each screen asks for one decision.</p>
+        </figcaption>
       </figure>
 
       <section class="chapter" aria-labelledby="conditions">
@@ -128,6 +126,7 @@
       <p>Designed and built by me, with Claude and Cursor.</p>
     </footer>
   </div>
+  <script src="motion.js" defer></script>
   <script src="pen.js" defer></script>
 </body>
 </html>

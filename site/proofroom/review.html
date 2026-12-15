@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>Proofroom — SC42 review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#141311}
+a{color:#D9D4CC}a:hover{color:#FFFFFF}
+button{font-family:inherit;cursor:pointer}
+button:disabled{cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #EDEAE4;outline-offset:2px}
+</style>
+<style>html,body{margin:0;background:#141311}</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="screen">
+
+<div style="min-height: 1180px; display: flex; flex-direction: column; background: #141311; color: #EDEAE4; font-family: 'Hanken Grotesk', 'Helvetica Neue', sans-serif; font-size: 13px; line-height: 1.45; -webkit-font-smoothing: antialiased">
+
+  <!-- Top bar -->
+  <header style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 10px 20px; border-bottom: 1px solid #2B2825; background: #181715">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="1.5" y="1.5" width="19" height="19" rx="5" fill="none" stroke="#EDEAE4" stroke-width="1.5"></rect><path d="M8 6.5v9l7-4.5z" fill="#EDEAE4"></path></svg>
+      <span style="font-size: 15px; font-weight: 600; letter-spacing: -0.01em">Proofroom</span>
+    </div>
+    <nav aria-label="Breadcrumb" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; color: #A39C92">
+      <a href="#" style="color: #A39C92; text-decoration: none">Harbour Light Films</a>
+      <span aria-hidden="true">/</span>
+      <a href="#" style="color: #A39C92; text-decoration: none">Saltwater</a>
+      <span aria-hidden="true">/</span>
+      <a href="#" style="color: #A39C92; text-decoration: none">Ep 3 · The Crossing</a>
+      <span aria-hidden="true">/</span>
+      <span style="color: #EDEAE4; font-weight: 500">SC42_cliff_goldenhour</span>
+    </nav>
+    <div style="flex: 1 1 24px"></div>
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+      <span style="font-size: 12px; color: #B5AFA6; padding: 4px 10px; border: 1px solid #36322E; border-radius: 999px">In review · due Tue 20 Oct</span>
+      <div style="display: flex" aria-label="5 people on this review">
+        <span style="width: 28px; height: 28px; border-radius: 50%; background: #6B6158; color: #F4F1EC; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; border: 2px solid #181715">AB</span>
+        <span style="width: 28px; height: 28px; border-radius: 50%; background: #4E4740; color: #F4F1EC; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; border: 2px solid #181715; margin-left: -8px">DM</span>
+        <span style="width: 28px; height: 28px; border-radius: 50%; background: #7A7065; color: #F4F1EC; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; border: 2px solid #181715; margin-left: -8px">CN</span>
+        <span style="width: 28px; height: 28px; border-radius: 50%; background: #3A3631; color: #D9D4CC; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; border: 2px solid #181715; margin-left: -8px">+2</span>
+      </div>
+      <button type="button" style="height: 32px; padding: 0 14px; background: transparent; color: #EDEAE4; border: 1px solid #403C37; border-radius: 6px; font-size: 13px">Share</button>
+      <div style="display: flex; align-items: stretch">
+        <sc-if value="{{pendingAny}}" hint-placeholder-val="{{ true }}">
+          <span id="approve-warn" role="status" style="display: flex; align-items: center; gap: 6px; height: 32px; box-sizing: border-box; padding: 0 10px; border-radius: 6px 0 0 6px; background: #2E2A25; border: 1px solid #6A5F54; border-right: 0; font-size: 12px; color: #F1E6D6">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#F1E6D6" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 2l6.5 11.5h-13z"></path><path d="M8 6.5v3.2"></path><path d="M8 11.8v.1"></path></svg>
+            {{pendingLabel}}
+          </span>
+        </sc-if>
+        <button type="button" aria-describedby="approve-warn" style="height: 32px; padding: 0 14px; background: #EDEAE4; color: #141311; border: 0; border-radius: {{approveRadius}}; font-size: 13px; font-weight: 600">Approve v3</button>
+      </div>
+    </div>
+  </header>
+
+  <div style="flex: 1; display: flex; flex-wrap: wrap; align-items: stretch">
+
+    <!-- Left rail -->
+    <aside aria-label="Assets and versions" style="flex: 1 1 240px; min-width: 0; background: #181715; border-right: 1px solid #2B2825; padding: 16px 12px; display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; align-items: center; justify-content: space-between; padding: 0 4px">
+        <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #A39C92">Assets · 6</span>
+        <button type="button" aria-label="Search assets" style="width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; background: transparent; border: 0; border-radius: 6px; color: #B5AFA6">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="4.5"></circle><path d="M10.5 10.5L14 14"></path></svg>
+        </button>
+      </div>
+
+      <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px">
+        <li>
+          <a href="#" style="display: flex; gap: 10px; align-items: center; padding: 8px; border-radius: 6px; text-decoration: none; color: #B5AFA6">
+            <span style="width: 48px; height: 27px; box-sizing: border-box; border-radius: 3px; flex: none; overflow: hidden; background: #24211E; border: {{thumbs.harbour.border}}; display: flex; align-items: center; justify-content: center">
+              <sc-if value="{{thumbs.harbour.has}}" hint-placeholder-val="{{ false }}"><img src="{{thumbs.harbour.src}}" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></sc-if>
+              <sc-if value="{{thumbs.harbour.none}}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 48 27" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" aria-hidden="true" style="display: block"><rect width="48" height="27" fill="#1C2733"></rect><rect y="16" width="48" height="11" fill="#111922"></rect><path d="M0 16h13v-3h5v3h30v1H0z" fill="#0C1117"></path><rect x="15" y="10" width="1.2" height="3" fill="#0C1117"></rect><path d="M22 15h13l-2.5 3H24z" fill="#090D12"></path><rect x="27.5" y="9" width="0.7" height="6" fill="#090D12"></rect><rect x="25" y="13" width="5" height="2" fill="#090D12"></rect><circle cx="24.5" cy="15.6" r="0.7" fill="#F2C27A"></circle><circle cx="31.5" cy="15.6" r="0.7" fill="#F2C27A"></circle><circle cx="27.8" cy="8.8" r="0.6" fill="#E46A4E"></circle><circle cx="15.6" cy="9.8" r="0.7" fill="#F2C27A"></circle><circle cx="40" cy="12" r="0.5" fill="#F2C27A" opacity="0.7"></circle><rect x="24.2" y="19" width="0.7" height="4" fill="#F2C27A" opacity="0.35"></rect><rect x="31.2" y="19" width="0.7" height="3" fill="#F2C27A" opacity="0.35"></rect><rect x="15.3" y="18" width="0.7" height="5" fill="#F2C27A" opacity="0.25"></rect></svg></sc-if>
+            </span>
+            <span style="display: flex; flex-direction: column; min-width: 0"><span style="font-size: 13px; color: #D9D4CC">SC41_harbour_night</span><span style="font-size: 12px; color: #A39C92">v2 · 02:58:11</span></span>
+          </a>
+        </li>
+        <li style="background: #23211E; border-radius: 8px; padding-bottom: 6px">
+          <a href="#" aria-current="page" style="display: flex; gap: 10px; align-items: center; padding: 8px; border-radius: 6px; text-decoration: none; color: #EDEAE4">
+            <span style="width: 48px; height: 27px; box-sizing: border-box; border-radius: 3px; flex: none; overflow: hidden; background: #2B2825; border: {{thumbs.cliff.border}}; display: flex; align-items: center; justify-content: center">
+              <sc-if value="{{thumbs.cliff.has}}" hint-placeholder-val="{{ false }}"><img src="{{thumbs.cliff.src}}" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></sc-if>
+              <sc-if value="{{thumbs.cliff.none}}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 48 27" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" aria-hidden="true" style="display: block"><rect width="48" height="5" fill="#3A4247"></rect><rect y="5" width="48" height="4" fill="#6E6258"></rect><rect y="9" width="48" height="4" fill="#B98457"></rect><rect y="13" width="48" height="3" fill="#E8B37A"></rect><rect y="16" width="48" height="11" fill="#3E3E3D"></rect><rect y="16" width="48" height="2" fill="#8A7865"></rect><circle cx="34" cy="15" r="5" fill="#F7D79F" opacity="0.6"></circle><circle cx="34" cy="15" r="1.8" fill="#FFF1CF"></circle><rect x="31" y="17" width="6" height="0.6" fill="#FFE3AE"></rect><rect x="30" y="18.6" width="8" height="0.6" fill="#FFE3AE" opacity="0.7"></rect><rect x="31.5" y="20.2" width="5" height="0.6" fill="#FFE3AE" opacity="0.5"></rect><path d="M0 14.5c4-0.4 8-0.6 11-0.2l3 1.7H0z" fill="#2F2E2D"></path><rect x="8" y="11.4" width="0.7" height="2.6" fill="#D8D0C2"></rect><path d="M0 21c8-1.2 18-0.4 28 1.6S44 25 48 25.2V27H0z" fill="#12100D"></path><rect x="19" y="16.6" width="1.2" height="4.4" rx="0.5" fill="#0C0B0A"></rect><circle cx="19.6" cy="16.2" r="0.7" fill="#0C0B0A"></circle><rect x="24.2" y="18" width="1.1" height="4" rx="0.5" fill="#0C0B0A"></rect><circle cx="24.75" cy="17.6" r="0.6" fill="#0C0B0A"></circle></svg></sc-if>
+            </span>
+            <span style="display: flex; flex-direction: column; min-width: 0"><span style="font-size: 13px; font-weight: 500; color: #EDEAE4">SC42_cliff_goldenhour</span><span style="font-size: 12px; color: #A39C92">3 versions · 03:42:00</span></span>
+          </a>
+          <ol aria-label="Versions" style="list-style: none; margin: 4px 0 0; padding: 0 6px 0 22px; display: flex; flex-direction: column; gap: 2px; border-left: 1px solid #3A3631; margin-left: 16px">
+            <li>
+              <a href="#" style="display: block; padding: 8px 10px; border-radius: 6px; background: #2E2B28; text-decoration: none">
+                <span style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 13px; font-weight: 600; color: #EDEAE4">v3 · Current</span><span style="font-size: 11px; color: #B5AFA6">Playing</span></span>
+                <span style="display: block; font-size: 12px; color: #B5AFA6">Today 10:42 · Aoife Brennan</span>
+                <span style="display: block; font-size: 12px; color: #B5AFA6">4 open comments</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" style="display: block; padding: 8px 10px; border-radius: 6px; text-decoration: none">
+                <span style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 13px; font-weight: 500; color: #D9D4CC">v2</span><span style="font-size: 11px; color: #B5AFA6; border: 1px solid #4A453F; border-radius: 4px; padding: 0 6px">Compare</span></span>
+                <span style="display: block; font-size: 12px; color: #A39C92">15 Oct · Aoife Brennan</span>
+                <span style="display: block; font-size: 12px; color: #A39C92">11 comments resolved</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" style="display: block; padding: 8px 10px; border-radius: 6px; text-decoration: none">
+                <span style="display: block; font-size: 13px; font-weight: 500; color: #D9D4CC">v1</span>
+                <span style="display: block; font-size: 12px; color: #A39C92">9 Oct · Conor Walsh</span>
+                <span style="display: block; font-size: 12px; color: #A39C92">Assembly cut · 18 comments</span>
+              </a>
+            </li>
+          </ol>
+        </li>
+        <li>
+          <a href="#" style="display: flex; gap: 10px; align-items: center; padding: 8px; border-radius: 6px; text-decoration: none">
+            <span style="width: 48px; height: 27px; box-sizing: border-box; border-radius: 3px; flex: none; overflow: hidden; background: #24211E; border: {{thumbs.ferry.border}}; display: flex; align-items: center; justify-content: center">
+              <sc-if value="{{thumbs.ferry.has}}" hint-placeholder-val="{{ false }}"><img src="{{thumbs.ferry.src}}" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></sc-if>
+              <sc-if value="{{thumbs.ferry.none}}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 48 27" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" aria-hidden="true" style="display: block"><rect width="48" height="27" fill="#4A4038"></rect><rect width="48" height="3" fill="#3A322C"></rect><rect x="5" y="5" width="15" height="9" rx="2.5" fill="#A9A79F"></rect><rect x="5" y="10" width="15" height="4" rx="1" fill="#7F8285"></rect><rect x="27" y="5" width="15" height="9" rx="2.5" fill="#A9A79F"></rect><rect x="27" y="10" width="15" height="4" rx="1" fill="#7F8285"></rect><rect y="20" width="48" height="7" fill="#2E2722"></rect><rect x="3" y="15" width="8" height="8" rx="1.5" fill="#6E3F33"></rect><rect x="13" y="15" width="8" height="8" rx="1.5" fill="#6E3F33"></rect><rect x="27" y="15" width="8" height="8" rx="1.5" fill="#6E3F33"></rect><rect x="37" y="15" width="8" height="8" rx="1.5" fill="#6E3F33"></rect><rect x="3" y="15" width="8" height="2" rx="1" fill="#D8D0C2" opacity="0.5"></rect><rect x="13" y="15" width="8" height="2" rx="1" fill="#D8D0C2" opacity="0.5"></rect><rect x="27" y="15" width="8" height="2" rx="1" fill="#D8D0C2" opacity="0.5"></rect><rect x="37" y="15" width="8" height="2" rx="1" fill="#D8D0C2" opacity="0.5"></rect></svg></sc-if>
+            </span>
+            <span style="display: flex; flex-direction: column; min-width: 0"><span style="font-size: 13px; color: #D9D4CC">SC43_ferry_interior</span><span style="font-size: 12px; color: #A39C92">v1 · 01:36:04</span></span>
+          </a>
+        </li>
+        <li>
+          <a href="#" style="display: flex; gap: 10px; align-items: center; padding: 8px; border-radius: 6px; text-decoration: none">
+            <span style="width: 48px; height: 27px; box-sizing: border-box; border-radius: 3px; flex: none; overflow: hidden; background: #24211E; border: {{thumbs.kitchen.border}}; display: flex; align-items: center; justify-content: center">
+              <sc-if value="{{thumbs.kitchen.has}}" hint-placeholder-val="{{ false }}"><img src="{{thumbs.kitchen.src}}" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></sc-if>
+              <sc-if value="{{thumbs.kitchen.none}}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 48 27" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" aria-hidden="true" style="display: block"><rect width="48" height="27" fill="#6F665B"></rect><rect x="30" y="3" width="13" height="12" fill="#EBD3AA"></rect><rect x="36.2" y="3" width="0.8" height="12" fill="#5A5148"></rect><rect x="30" y="8.6" width="13" height="0.8" fill="#5A5148"></rect><path d="M30 15h13L30 27H12z" fill="#F1DDB8" opacity="0.28"></path><rect x="2" y="12" width="9" height="1" fill="#4E463E"></rect><rect x="3" y="9.5" width="2" height="2.5" fill="#B9A58A"></rect><rect x="6.5" y="10" width="2.5" height="2" fill="#8F7E69"></rect><rect x="8" y="19" width="32" height="2" fill="#3A2F27"></rect><rect x="10" y="21" width="1.5" height="6" fill="#2E251F"></rect><rect x="36.5" y="21" width="1.5" height="6" fill="#2E251F"></rect><rect x="22" y="16.5" width="3" height="2.5" rx="0.5" fill="#E9DFCF"></rect><path d="M25 17.2h0.8v1.2H25" fill="none" stroke="#E9DFCF" stroke-width="0.5"></path><rect x="16" y="18.4" width="5" height="0.6" fill="#C9B596"></rect></svg></sc-if>
+            </span>
+            <span style="display: flex; flex-direction: column; min-width: 0"><span style="font-size: 13px; color: #D9D4CC">SC44_kitchen_dawn</span><span style="font-size: 12px; color: #A39C92">v2 · 02:11:19</span></span>
+          </a>
+        </li>
+        <li>
+          <a href="#" style="display: flex; gap: 10px; align-items: center; padding: 8px; border-radius: 6px; text-decoration: none">
+            <span style="width: 48px; height: 27px; box-sizing: border-box; border-radius: 3px; flex: none; overflow: hidden; background: #24211E; border: {{thumbs.pier.border}}; display: flex; align-items: center; justify-content: center">
+              <sc-if value="{{thumbs.pier.has}}" hint-placeholder-val="{{ false }}"><img src="{{thumbs.pier.src}}" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></sc-if>
+              <sc-if value="{{thumbs.pier.none}}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 48 27" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" aria-hidden="true" style="display: block"><rect width="48" height="12" fill="#7C7F80"></rect><rect y="12" width="48" height="15" fill="#565A5B"></rect><path d="M20 12h8l14 15H6z" fill="#3B3935"></path><g stroke="#2A2926" stroke-width="0.5"><path d="M7.6 25h32.8"></path><path d="M10 22.4h28"></path><path d="M12.6 19.6h22.8"></path><path d="M15 17h18"></path><path d="M17.2 14.6h13.6"></path></g><path d="M24 12v15" stroke="#5E5B55" stroke-width="0.4" opacity="0.8"></path><rect x="19.6" y="9" width="0.6" height="3.4" fill="#2A2926"></rect><rect x="27.8" y="9" width="0.6" height="3.4" fill="#2A2926"></rect><g stroke="#D3D6D7" stroke-width="0.4" opacity="0.55" stroke-linecap="round"><path d="M4 2l-1.5 4"></path><path d="M11 5l-1.5 4"></path><path d="M17 1l-1.5 4"></path><path d="M33 3l-1.5 4"></path><path d="M40 6l-1.5 4"></path><path d="M45 1l-1.5 4"></path><path d="M8 14l-1.5 4"></path><path d="M38 16l-1.5 4"></path><path d="M25 4l-1.5 4"></path></g></svg></sc-if>
+            </span>
+            <span style="display: flex; flex-direction: column; min-width: 0"><span style="font-size: 13px; color: #D9D4CC">SC45_pier_rain</span><span style="font-size: 12px; color: #A39C92">v1 · 00:54:20</span></span>
+          </a>
+        </li>
+        <li>
+          <a href="#" style="display: flex; gap: 10px; align-items: center; padding: 8px; border-radius: 6px; text-decoration: none">
+            <span style="width: 48px; height: 27px; box-sizing: border-box; border-radius: 3px; flex: none; overflow: hidden; background: #24211E; border: {{thumbs.titles.border}}; display: flex; align-items: center; justify-content: center">
+              <sc-if value="{{thumbs.titles.has}}" hint-placeholder-val="{{ false }}"><img src="{{thumbs.titles.src}}" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></sc-if>
+              <sc-if value="{{thumbs.titles.none}}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 48 27" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" aria-hidden="true" style="display: block"><rect width="48" height="27" fill="#0B0B0A"></rect><rect x="15" y="12.6" width="18" height="0.9" fill="#E3DED6"></rect><rect x="19.5" y="15" width="9" height="0.5" fill="#8A847B"></rect></svg></sc-if>
+            </span>
+            <span style="display: flex; flex-direction: column; min-width: 0"><span style="font-size: 13px; color: #D9D4CC">Ep3_main_titles</span><span style="font-size: 12px; color: #A39C92">v4 · 00:42:00</span></span>
+          </a>
+        </li>
+      </ul>
+
+      <div style="margin-top: auto; padding: 12px; border: 1px solid #2E2B28; border-radius: 8px; display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12px; color: #A39C92">Delivery spec</span>
+        <span style="font-size: 13px; color: #D9D4CC">ProRes 422 HQ · 2.39:1 · 25 fps</span>
+        <span style="font-size: 12px; color: #A39C92">Rec.709 · Stereo + M&amp;E</span>
+      </div>
+    </aside>
+
+    <!-- Centre -->
+    <main style="flex: 999 1 560px; min-width: 0; padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 16px">
+
+      <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px">
+        <h1 style="margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.015em">SC42 — Cliff top, golden hour <span style="color: #A39C92; font-weight: 400">v3</span></h1>
+        <span style="font-size: 12px; color: #A39C92">Uploaded by Aoife Brennan · Today 10:42 · 2.1 GB</span>
+      </div>
+
+      <!-- Player -->
+      <section aria-label="Video player" style="background: #0B0A09; border-radius: 10px; overflow: hidden; border: 1px solid #2B2825">
+        <div style="position: relative; aspect-ratio: 2 / 1; display: flex; align-items: center; justify-content: center; background: #050504">
+          <div style="position: relative; width: 100%; aspect-ratio: 2.39 / 1; overflow: hidden; background: #1C1A18">
+
+            <sc-if value="{{frame.has}}" hint-placeholder-val="{{ false }}">
+              <img src="{{frame.src}}" alt="Film still, SC42 take 4 at 01:12:20: two figures on a cliff top at golden hour, lighthouse on the far headland" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
+            </sc-if>
+            <sc-if value="{{frame.none}}" hint-placeholder-val="{{ true }}">
+            <svg viewBox="0 0 1920 804" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block" role="img" aria-label="Film frame: two figures on a cliff top at golden hour, a lighthouse on the far headland and the sun low over the sea">
+              <defs>
+                <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#1F2B33"></stop>
+                  <stop offset="0.35" stop-color="#4C5357"></stop>
+                  <stop offset="0.62" stop-color="#B98457"></stop>
+                  <stop offset="0.80" stop-color="#E8B37A"></stop>
+                  <stop offset="1" stop-color="#F5CF95"></stop>
+                </linearGradient>
+                <radialGradient id="sun" cx="1380" cy="470" r="560" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#FFF1CF" stop-opacity="1"></stop>
+                  <stop offset="0.06" stop-color="#FFE0A6" stop-opacity="0.95"></stop>
+                  <stop offset="0.3" stop-color="#F2B172" stop-opacity="0.45"></stop>
+                  <stop offset="1" stop-color="#F2B172" stop-opacity="0"></stop>
+                </radialGradient>
+                <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#8A7865"></stop>
+                  <stop offset="0.25" stop-color="#4A4A4A"></stop>
+                  <stop offset="1" stop-color="#1A1E21"></stop>
+                </linearGradient>
+                <radialGradient id="vig" cx="0.5" cy="0.5" r="0.75">
+                  <stop offset="0.55" stop-color="#000" stop-opacity="0"></stop>
+                  <stop offset="1" stop-color="#000" stop-opacity="0.62"></stop>
+                </radialGradient>
+                <filter id="grain" x="0" y="0" width="100%" height="100%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7"></feTurbulence>
+                  <feColorMatrix type="saturate" values="0"></feColorMatrix>
+                </filter>
+                <filter id="soft"><feGaussianBlur stdDeviation="2.2"></feGaussianBlur></filter>
+              </defs>
+              <rect width="1920" height="480" fill="url(#sky)"></rect>
+              <rect width="1920" height="804" fill="url(#sun)"></rect>
+              <path d="M0 140 C 300 120, 520 170, 760 150 S 1200 110, 1500 160 S 1800 150, 1920 130 L1920 175 C 1650 200, 1400 180, 1150 195 S 600 205, 0 185 Z" fill="#6A6460" opacity="0.35" filter="url(#soft)"></path>
+              <path d="M200 300 C 420 285, 640 310, 880 296 S 1250 280, 1500 300 L1500 318 C 1220 322, 900 330, 600 322 S 300 320, 200 316 Z" fill="#C9936A" opacity="0.4" filter="url(#soft)"></path>
+              <rect y="478" width="1920" height="326" fill="url(#sea)"></rect>
+              <g fill="#FFE3AE">
+                <rect x="1330" y="486" width="110" height="2" opacity="0.9"></rect>
+                <rect x="1300" y="498" width="160" height="2" opacity="0.7"></rect>
+                <rect x="1350" y="510" width="80" height="2" opacity="0.85"></rect>
+                <rect x="1270" y="524" width="210" height="2" opacity="0.55"></rect>
+                <rect x="1320" y="540" width="120" height="2" opacity="0.6"></rect>
+                <rect x="1250" y="560" width="240" height="2" opacity="0.4"></rect>
+                <rect x="1300" y="584" width="150" height="2" opacity="0.35"></rect>
+                <rect x="1230" y="612" width="270" height="2" opacity="0.25"></rect>
+              </g>
+              <path d="M0 418 C 120 410, 220 405, 330 412 C 420 418, 470 404, 520 402 L560 400 C 610 404, 660 430, 720 452 C 760 466, 820 474, 900 478 L0 478 Z" fill="#2F2E2D"></path>
+              <rect x="508" y="342" width="16" height="62" fill="#D8D0C2"></rect>
+              <rect x="508" y="362" width="16" height="10" fill="#4A3F36"></rect>
+              <rect x="510" y="332" width="12" height="11" fill="#2F2B27"></rect>
+              <circle cx="516" cy="337" r="16" fill="#FFE8B8" opacity="0.35" filter="url(#soft)"></circle>
+              <circle cx="516" cy="337" r="3" fill="#FFF3D6"></circle>
+              <path d="M1180 230 l9 6 l9 -6" fill="none" stroke="#2C2826" stroke-width="2.4" stroke-linecap="round"></path>
+              <path d="M1236 262 l6 4 l6 -4" fill="none" stroke="#2C2826" stroke-width="2" stroke-linecap="round"></path>
+              <path d="M0 610 C 260 575, 520 590, 760 616 C 980 640, 1220 664, 1460 700 C 1640 726, 1800 740, 1920 746 L1920 804 L0 804 Z" fill="#15130F"></path>
+              <path d="M0 640 C 300 612, 600 628, 900 660 C 1200 690, 1600 740, 1920 770 L1920 804 L0 804 Z" fill="#0E0D0B"></path>
+              <g stroke="#1E1B16" stroke-width="2" stroke-linecap="round">
+                <path d="M120 600 l-6 -22"></path><path d="M128 600 l4 -26"></path><path d="M136 602 l10 -18"></path>
+                <path d="M640 604 l-5 -20"></path><path d="M648 606 l3 -24"></path><path d="M656 608 l9 -16"></path>
+                <path d="M1020 640 l-4 -18"></path><path d="M1028 642 l5 -22"></path>
+              </g>
+              <g fill="#0C0B0A">
+                <circle cx="842" cy="438" r="14"></circle>
+                <path d="M829 440 C 816 446, 812 452, 812 460 L 856 456 C 856 448, 852 442, 842 440 Z"></path>
+                <path d="M824 458 C 814 486, 808 540, 806 600 L 820 610 L 838 610 L 842 560 L 848 610 L 864 610 L 872 600 C 870 540, 866 486, 860 458 Z"></path>
+                <path d="M856 452 C 872 450, 890 444, 904 432 L 908 438 C 896 452, 878 462, 858 466 Z"></path>
+                <path d="M826 600 L 822 628 L 834 628 L 836 606 Z"></path>
+                <path d="M852 604 L 852 630 L 864 630 L 862 604 Z"></path>
+                <circle cx="1078" cy="474" r="12"></circle>
+                <path d="M1060 488 C 1056 520, 1056 570, 1058 626 L 1072 640 L 1088 640 L 1100 626 C 1102 570, 1100 520, 1096 488 C 1090 484, 1066 484, 1060 488 Z"></path>
+                <path d="M1064 630 L 1064 662 L 1076 662 L 1076 634 Z"></path>
+                <path d="M1084 630 L 1086 662 L 1098 662 L 1096 634 Z"></path>
+              </g>
+              <rect width="1920" height="804" fill="url(#vig)"></rect>
+              <rect width="1920" height="804" filter="url(#grain)" opacity="0.09"></rect>
+            </svg>
+            </sc-if>
+
+            <!-- AI detected region on frame: over the sun and sea glare -->
+            <div style="position: absolute; left: 62%; top: 47%; width: 18%; height: 32%; border: 1.5px dashed {{accentLine}}; border-radius: 6px; background: {{accentFaint}}"></div>
+            <div style="position: absolute; left: 62%; top: calc(47% - 28px); display: flex; align-items: center; gap: 6px; padding: 3px 8px; border-radius: 4px; background: rgba(12,11,10,0.82); font-size: 11px; color: {{accent}}; white-space: nowrap">
+              <span style="width: 6px; height: 6px; border-radius: 50%; background: {{accent}}"></span>
+              Grade change vs v2 · highlights +6%
+            </div>
+
+            <span style="position: absolute; left: 16px; top: 14px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; color: rgba(255,255,255,0.82); letter-spacing: 0.04em">SC42 · TK4 · A-CAM</span>
+            <span style="position: absolute; right: 16px; top: 14px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; color: rgba(255,255,255,0.82); letter-spacing: 0.04em">TC 01:12:20</span>
+            <span style="position: absolute; left: 0; right: 0; bottom: 7%; text-align: center; font-size: 15px; color: #FFFFFF; text-shadow: 0 1px 3px rgba(0,0,0,0.9)">You said the light would still be on.</span>
+          </div>
+        </div>
+
+        <!-- Transport -->
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 12px; border-top: 1px solid #23211E; background: #171614">
+          <button type="button" aria-label="Previous frame" style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; background: transparent; border: 0; border-radius: 6px; color: #D9D4CC">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v10"></path><path d="M13 3L6 8l7 5z"></path></svg>
+          </button>
+          <button type="button" aria-label="Pause" style="width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; background: #EDEAE4; border: 0; border-radius: 50%; color: #141311">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="3" y="2" width="3" height="10" rx="0.5"></rect><rect x="8" y="2" width="3" height="10" rx="0.5"></rect></svg>
+          </button>
+          <button type="button" aria-label="Next frame" style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; background: transparent; border: 0; border-radius: 6px; color: #D9D4CC">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v10"></path><path d="M3 3l7 5-7 5z"></path></svg>
+          </button>
+          <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #EDEAE4; padding: 0 8px">{{playhead.tc}} <span style="color: #A39C92">/ 03:42:00</span></span>
+          <div style="flex: 1 1 16px"></div>
+          <div role="group" aria-label="Compare" style="display: flex; border: 1px solid #36322E; border-radius: 6px; overflow: hidden">
+            <button type="button" style="height: 28px; padding: 0 10px; background: #2E2B28; color: #EDEAE4; border: 0; font-size: 12px">v3</button>
+            <a href="compare.html" style="height: 28px; display: flex; align-items: center; padding: 0 10px; background: transparent; color: #B5AFA6; border-left: 1px solid #36322E; font-size: 12px; text-decoration: none">Split v2 | v3</a>
+            <button type="button" style="height: 28px; padding: 0 10px; background: transparent; color: #B5AFA6; border: 0; border-left: 1px solid #36322E; font-size: 12px">v2</button>
+          </div>
+          <button type="button" style="height: 28px; padding: 0 10px; background: transparent; color: #D9D4CC; border: 1px solid #36322E; border-radius: 6px; font-size: 12px; font-family: 'JetBrains Mono', ui-monospace, monospace">1.0×</button>
+          <button type="button" aria-label="Volume" style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; background: transparent; border: 0; border-radius: 6px; color: #D9D4CC">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z"></path><path d="M11.5 5.5a3.5 3.5 0 010 5"></path></svg>
+          </button>
+          <button type="button" aria-label="Full screen" style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; background: transparent; border: 0; border-radius: 6px; color: #D9D4CC">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2 6V2h4"></path><path d="M14 6V2h-4"></path><path d="M2 10v4h4"></path><path d="M14 10v4h-4"></path></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- Timeline -->
+      <section aria-label="Timeline" style="background: #1A1917; border: 1px solid #2B2825; border-radius: 10px; padding: 12px 16px 16px">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px">
+          <div style="display: flex; align-items: center; gap: 16px">
+            <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #A39C92">Timeline</span>
+            <span style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #B5AFA6"><span style="width: 8px; height: 8px; border-radius: 2px; background: #D9D4CC"></span>Comments · 4</span>
+            <span style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: {{accent}}"><span style="width: 12px; height: 8px; border-radius: 2px; background: {{accentSoft}}; border: 1px solid {{accentLine}}"></span>AI-detected changes · 4</span>
+          </div>
+          <span style="font-size: 12px; color: #A39C92">25 fps · 5,550 frames</span>
+        </div>
+
+        <div style="display: flex; gap: 12px">
+          <div style="flex: none; width: 36px; display: flex; flex-direction: column; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; color: #A39C92">
+            <span style="height: 22px"></span>
+            <span style="height: 20px"></span>
+            <span style="height: 34px; display: flex; align-items: center">V1</span>
+            <span style="height: 26px; display: flex; align-items: center; margin-top: 4px">A1</span>
+            <span style="height: 26px; display: flex; align-items: center; margin-top: 4px">A2</span>
+          </div>
+
+          <div style="position: relative; flex: 1; min-width: 0">
+            <!-- comment markers -->
+            <div style="position: relative; height: 22px">
+              <sc-for list="{{comments}}" as="c" hint-placeholder-count="4">
+                <button type="button" onClick="{{c.select}}" aria-pressed="{{c.active}}" aria-label="Comment {{c.n}} by {{c.name}} at {{c.tc}}" style="position: absolute; left: {{c.left}}; top: 0; transform: translateX(-50%); width: 20px; height: 20px; border-radius: 50% 50% 50% 2px; background: {{c.pinBg}}; color: #141311; border: 0; box-shadow: {{c.pinRing}}; font-size: 10px; font-weight: 600; display: flex; align-items: center; justify-content: center; padding: 0; font-family: 'JetBrains Mono', ui-monospace, monospace">{{c.n}}</button>
+              </sc-for>
+            </div>
+            <!-- ruler -->
+            <div style="position: relative; height: 20px; border-bottom: 1px solid #33302C; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; color: #A39C92">
+              <sc-for list="{{ticks}}" as="t" hint-placeholder-count="8">
+                <span style="position: absolute; left: {{t.left}}; bottom: 0; height: 6px; border-left: 1px solid #4A453F"></span>
+                <span style="position: absolute; left: {{t.left}}; top: 0; padding-left: 4px">{{t.label}}</span>
+              </sc-for>
+            </div>
+
+            <!-- tracks -->
+            <div style="position: relative; padding-top: 6px">
+              <div style="position: relative; height: 34px; display: flex; gap: 2px">
+                <span style="width: 18.7%; background: #3A3631; border-radius: 3px; font-size: 11px; color: #C9C3BA; padding: 4px 6px; overflow: hidden; white-space: nowrap">42A</span>
+                <span style="width: 3%; background: #45403A; border-radius: 3px"></span>
+                <span style="width: 9.9%; background: #3A3631; border-radius: 3px; font-size: 11px; color: #C9C3BA; padding: 4px 6px; overflow: hidden; white-space: nowrap">42C</span>
+                <span style="width: 24%; background: #403B35; border-radius: 3px; font-size: 11px; color: #C9C3BA; padding: 4px 6px; overflow: hidden; white-space: nowrap">42D · two-shot</span>
+                <span style="width: 2.9%; background: #3A3631; border-radius: 3px"></span>
+                <span style="flex: 1; background: #3A3631; border-radius: 3px; font-size: 11px; color: #C9C3BA; padding: 4px 6px; overflow: hidden; white-space: nowrap">42F · lighthouse wide</span>
+              </div>
+              <div style="position: relative; height: 26px; margin-top: 4px; display: flex; gap: 2px">
+                <span style="width: 8%; background: transparent"></span>
+                <span style="width: 22%; background: #2B2926; border-radius: 3px; border: 1px solid #36322E"></span>
+                <span style="width: 4%"></span>
+                <span style="width: 28%; background: #2B2926; border-radius: 3px; border: 1px solid #36322E"></span>
+                <span style="width: 9%"></span>
+                <span style="width: 17%; background: #2B2926; border-radius: 3px; border: 1px solid #36322E"></span>
+              </div>
+              <div style="position: relative; height: 26px; margin-top: 4px; display: flex; gap: 2px">
+                <span style="width: 40%; background: #2B2926; border-radius: 3px; border: 1px solid #36322E; font-size: 11px; color: #B5AFA6; padding: 3px 6px; white-space: nowrap; overflow: hidden">3M1 Tideline</span>
+                <span style="width: 12%"></span>
+                <span style="width: 38%; background: #2B2926; border-radius: 3px; border: 1px solid #36322E; font-size: 11px; color: #B5AFA6; padding: 3px 6px; white-space: nowrap; overflow: hidden">3M2 The Crossing</span>
+              </div>
+
+              <!-- AI change regions -->
+              <sc-for list="{{changes}}" as="r" hint-placeholder-count="4">
+                <button type="button" aria-label="AI-detected change at {{r.tc}}: {{r.title}}" onClick="{{r.select}}" style="position: absolute; top: 0; bottom: -4px; left: {{r.left}}; width: {{r.width}}; min-width: 6px; padding: 0; background: {{r.regionBg}}; border: 1px {{r.line}} {{r.regionBorder}}; border-radius: 4px"></button>
+              </sc-for>
+            </div>
+
+            <!-- playhead -->
+            <div style="position: absolute; left: {{playhead.left}}; top: 22px; bottom: -4px; width: 0; border-left: 1.5px solid #FFFFFF; pointer-events: none">
+              <span style="position: absolute; top: -2px; left: -6px; width: 11px; height: 8px; background: #FFFFFF; clip-path: polygon(0 0, 100% 0, 50% 100%)"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Comments: one list, sorted by timecode -->
+      <section aria-label="Comments on v3" style="background: #1A1917; border: 1px solid #2B2825; border-radius: 10px; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px">
+          <h2 style="margin: 0; font-size: 15px; font-weight: 600">Comments <span style="color: #A39C92; font-weight: 400">· 4 open · by timecode</span></h2>
+          <button type="button" style="height: 28px; padding: 0 10px; background: transparent; color: #D9D4CC; border: 1px solid #4A453F; border-radius: 6px; font-size: 12px">Add comment at {{playhead.tc}}</button>
+        </div>
+        <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
+          <sc-for list="{{comments}}" as="c" hint-placeholder-count="4">
+            <li style="display: flex; gap: 12px; align-items: flex-start; padding: 10px 8px; border-top: 1px solid #2B2825; border-radius: 6px; background: {{c.rowBg}}">
+              <button type="button" onClick="{{c.select}}" aria-label="Jump to comment {{c.n}} at {{c.tc}}" style="flex: none; display: flex; align-items: center; gap: 8px; background: transparent; border: 0; padding: 0; color: #EDEAE4">
+                <span style="width: 20px; height: 20px; border-radius: 50% 50% 50% 2px; background: {{c.pinBg}}; box-shadow: {{c.pinRing}}; color: #141311; font-size: 10px; font-weight: 600; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', ui-monospace, monospace">{{c.n}}</span>
+                <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #EDEAE4; min-width: 64px; text-align: left">{{c.tc}}</span>
+              </button>
+              <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1">
+                <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px"><span style="font-size: 13px; font-weight: 600">{{c.name}}</span><span style="font-size: 12px; color: #A39C92">{{c.role}} · {{c.when}}</span></div>
+                <p style="margin: 0; font-size: 13px; color: #D9D4CC">{{c.text}}</p>
+              </div>
+              <button type="button" style="flex: none; height: 28px; padding: 0 10px; background: transparent; color: #B5AFA6; border: 1px solid #36322E; border-radius: 6px; font-size: 12px">Reply</button>
+            </li>
+          </sc-for>
+        </ol>
+      </section>
+    </main>
+
+    <!-- AI panel -->
+    <aside aria-label="Proofroom Assist" style="flex: 1 1 340px; min-width: 0; background: #181715; border-left: 1px solid #2B2825; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+        <div style="display: flex; align-items: center; gap: 8px">
+          <span style="width: 22px; height: 22px; border-radius: 6px; border: 1.5px solid {{accent}}; display: flex; align-items: center; justify-content: center"><span style="width: 8px; height: 8px; border-radius: 2px; background: {{accent}}; transform: rotate(45deg)"></span></span>
+          <h2 style="margin: 0; font-size: 15px; font-weight: 600">Assist</h2>
+        </div>
+        <span style="font-size: 12px; color: #A39C92">Analysed v3 · 4 min ago</span>
+      </div>
+
+      <!-- Card 1: Tags -->
+      <section style="background: #201E1B; border: 1px solid #2E2B28; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; align-items: center; justify-content: space-between">
+          <h3 style="margin: 0; font-size: 13px; font-weight: 600">Tags</h3>
+          <span style="font-size: 12px; color: #A39C92">7 detected · 1 needs you</span>
+        </div>
+        <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px">
+          <sc-for list="{{tags}}" as="t" hint-placeholder-count="6">
+            <li style="display: flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 999px; background: #2B2825; font-size: 12px; color: #EDEAE4">
+              <span style="width: 5px; height: 5px; border-radius: 50%; background: {{accent}}"></span>{{t.label}}
+              <sc-if value="{{t.showConf}}" hint-placeholder-val="{{ false }}"><span style="color: #B5AFA6; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px">{{t.conf}}%</span></sc-if>
+            </li>
+          </sc-for>
+          <sc-if value="{{loc.ok}}" hint-placeholder-val="{{ false }}">
+            <li style="display: flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 999px; background: #2B2825; font-size: 12px; color: #EDEAE4">
+              <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="#EDEAE4" stroke-width="1.6" aria-hidden="true"><path d="M2.5 6.5l2.2 2.2L9.5 3.5"></path></svg>{{locText}}<span style="color: #B5AFA6; font-size: 11px">confirmed</span>
+            </li>
+          </sc-if>
+        </ul>
+
+        <sc-if value="{{loc.open}}" hint-placeholder-val="{{ true }}">
+          <div style="border: 1.5px dashed {{accentLine}}; border-radius: 8px; padding: 12px; background: {{accentFaint}}; display: flex; flex-direction: column; gap: 10px">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px">
+              <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: {{accent}}">Uncertain · confirm?</span>
+              <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; color: #D9D4CC">62% confidence</span>
+            </div>
+            <sc-if value="{{loc.readonly}}" hint-placeholder-val="{{ true }}">
+              <p style="margin: 0; font-size: 13px; color: #EDEAE4">Location: <strong style="font-weight: 600">{{locText}}</strong></p>
+            </sc-if>
+            <sc-if value="{{loc.editing}}" hint-placeholder-val="{{ false }}">
+              <div style="display: flex; flex-direction: column; gap: 4px">
+                <label for="loc-input" style="font-size: 12px; color: #B5AFA6">Location tag</label>
+                <input id="loc-input" type="text" value="{{locText}}" onChange="{{onLoc}}" style="height: 32px; padding: 0 10px; background: #141311; border: 1px solid #4A453F; border-radius: 6px; color: #EDEAE4; font-family: inherit; font-size: 13px">
+              </div>
+            </sc-if>
+            <sc-if value="{{loc.why}}" hint-placeholder-val="{{ false }}">
+              <p style="margin: 0; font-size: 12px; color: #C9C3BA; padding-top: 8px; border-top: 1px solid #36322E">The lighthouse silhouette and its single dark band match 3 stills in your <em>Ep3 / Locations</em> folder. Haze near the horizon lowered confidence. Next closest: Loop Head, Co. Clare (24%).</p>
+            </sc-if>
+            <div style="display: flex; gap: 6px">
+              <button type="button" onClick="{{loc.accept}}" style="height: 30px; padding: 0 12px; background: {{accent}}; color: #10110F; border: 0; border-radius: 6px; font-size: 12px; font-weight: 600">Accept</button>
+              <button type="button" onClick="{{loc.toggleEdit}}" style="height: 30px; padding: 0 12px; background: transparent; color: #EDEAE4; border: 1px solid #4A453F; border-radius: 6px; font-size: 12px">{{loc.editLabel}}</button>
+              <button type="button" onClick="{{loc.toggleWhy}}" aria-expanded="{{loc.why}}" style="height: 30px; padding: 0 12px; background: transparent; color: #D9D4CC; border: 0; border-radius: 6px; font-size: 12px; text-decoration: underline; text-underline-offset: 3px">Why?</button>
+            </div>
+          </div>
+        </sc-if>
+      </section>
+
+      <!-- Card 2: Changes since v2 -->
+      <section style="background: #201E1B; border: 1px solid #2E2B28; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 8px">
+        <div style="display: flex; align-items: center; justify-content: space-between">
+          <h3 style="margin: 0; font-size: 13px; font-weight: 600">Changes since v2</h3>
+          <span style="font-size: 12px; color: #A39C92">4 regions · −1s 04f</span>
+        </div>
+        <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px">
+          <sc-for list="{{changes}}" as="r" hint-placeholder-count="4">
+            <li>
+              <button type="button" onClick="{{r.select}}" aria-pressed="{{r.active}}" style="width: 100%; text-align: left; display: flex; gap: 10px; align-items: flex-start; padding: 8px; border-radius: 6px; border: 1px {{r.line}} {{r.rowBorder}}; background: {{r.rowBg}}; color: #EDEAE4">
+                <span style="flex: none; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; color: {{accent}}; padding-top: 1px; min-width: 64px">{{r.tc}}</span>
+                <span style="display: flex; flex-direction: column; gap: 1px; min-width: 0">
+                  <span style="font-size: 13px; color: #EDEAE4">{{r.title}}</span>
+                  <span style="font-size: 12px; color: #B5AFA6">{{r.detail}}</span>
+                  <sc-if value="{{r.uncertain}}" hint-placeholder-val="{{ false }}">
+                    <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: {{accent}}; margin-top: 3px">{{r.conf}}% · Confirm?</span>
+                  </sc-if>
+                </span>
+                <span style="margin-left: auto; flex: none; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; color: #A39C92; padding-top: 1px">{{r.track}}</span>
+              </button>
+            </li>
+          </sc-for>
+        </ol>
+      </section>
+
+      <!-- Card 3: Suggested reviewers -->
+      <section style="background: #201E1B; border: 1px solid #2E2B28; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+          <h3 style="margin: 0; font-size: 13px; font-weight: 600">Suggested reviewers</h3>
+          <span style="font-size: 11px; color: {{accent}}; border: 1px solid {{accentLine}}; border-radius: 999px; padding: 1px 8px">{{reviewStatus}}</span>
+        </div>
+        <sc-for list="{{reviewers}}" as="p" hint-placeholder-count="2">
+          <div style="border: 1px solid {{p.border}}; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 10px; background: #1C1A18">
+            <div style="display: flex; gap: 10px; align-items: center">
+              <span style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: {{p.avatar}}; color: #F4F1EC; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600">{{p.initials}}</span>
+              <div style="display: flex; flex-direction: column; min-width: 0; flex: 1">
+                <span style="font-size: 13px; font-weight: 600">{{p.name}}</span>
+                <span style="font-size: 12px; color: #B5AFA6">{{p.role}} · {{p.reason}}</span>
+              </div>
+              <sc-if value="{{p.ok}}" hint-placeholder-val="{{ false }}">
+                <span style="font-size: 12px; color: #EDEAE4; display: flex; align-items: center; gap: 4px"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="#EDEAE4" stroke-width="1.6" aria-hidden="true"><path d="M2.5 6.5l2.2 2.2L9.5 3.5"></path></svg>{{p.okLabel}}</span>
+              </sc-if>
+            </div>
+            <sc-if value="{{p.editing}}" hint-placeholder-val="{{ false }}">
+              <div style="display: flex; flex-direction: column; gap: 4px">
+                <label for="{{p.selId}}" style="font-size: 12px; color: #B5AFA6">Reviewer for this change</label>
+                <select id="{{p.selId}}" value="{{p.pick}}" onChange="{{p.onPick}}" style="height: 32px; padding: 0 8px; background: #141311; border: 1px solid #4A453F; border-radius: 6px; color: #EDEAE4; font-family: inherit; font-size: 13px" data-dc-options="{{p.options}}"></select>
+              </div>
+            </sc-if>
+            <sc-if value="{{p.why}}" hint-placeholder-val="{{ false }}">
+              <p style="margin: 0; font-size: 12px; color: #C9C3BA; padding-top: 8px; border-top: 1px solid #36322E">{{p.whyText}}</p>
+            </sc-if>
+            <sc-if value="{{p.open}}" hint-placeholder-val="{{ true }}">
+              <div style="display: flex; gap: 6px">
+                <button type="button" onClick="{{p.accept}}" style="height: 30px; padding: 0 12px; background: transparent; color: #EDEAE4; border: 1px solid #8A837A; border-radius: 6px; font-size: 12px; font-weight: 600">Accept</button>
+                <button type="button" onClick="{{p.toggleEdit}}" style="height: 30px; padding: 0 12px; background: transparent; color: #EDEAE4; border: 1px solid #4A453F; border-radius: 6px; font-size: 12px">{{p.editLabel}}</button>
+                <button type="button" onClick="{{p.toggleWhy}}" aria-expanded="{{p.why}}" style="height: 30px; padding: 0 12px; background: transparent; color: #D9D4CC; border: 0; border-radius: 6px; font-size: 12px; text-decoration: underline; text-underline-offset: 3px">Why?</button>
+              </div>
+            </sc-if>
+            <sc-if value="{{p.canUndo}}" hint-placeholder-val="{{ false }}">
+              <button type="button" onClick="{{p.undo}}" style="align-self: flex-start; height: 28px; padding: 0 10px; background: transparent; color: #B5AFA6; border: 1px solid #4A453F; border-radius: 6px; font-size: 12px">Undo</button>
+            </sc-if>
+          </div>
+        </sc-for>
+        <button type="button" onClick="{{sendReviews}}" disabled="{{sendDisabled}}" style="height: 36px; background: {{sendBg}}; color: {{sendColor}}; border: 1px solid {{sendBorder}}; border-radius: 6px; font-size: 13px; font-weight: 600">{{sendLabel}}</button>
+        <span style="font-size: 12px; color: #A39C92">{{sendHint}}</span>
+      </section>
+
+      <p style="margin: 0; font-size: 12px; color: #A39C92">Assist suggestions stay drafts until you accept them. Nothing is shared with reviewers automatically.</p>
+    </aside>
+  </div>
+</div>
+</template>
+<script src="js/proofroom-runtime.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      why: {}, edit: {}, ok: {}, sent: {},
+      active: 1,
+      moved: false,
+      activeComment: -1,
+      locText: 'Hook Head, Co. Wexford',
+      pick: { niamh: '0', tomas: '0' }
+    };
+  }
+  flip(group, key) {
+    var g = Object.assign({}, this.state[group]);
+    g[key] = !g[key];
+    var patch = {}; patch[group] = g;
+    this.setState(patch);
+  }
+  setOk(key, val) {
+    var ok = Object.assign({}, this.state.ok); ok[key] = val;
+    var ed = Object.assign({}, this.state.edit); ed[key] = false;
+    this.setState({ ok: ok, edit: ed });
+  }
+  suggestion(key) {
+    var s = this.state, self = this;
+    return {
+      why: !!s.why[key],
+      editing: !!s.edit[key],
+      readonly: !s.edit[key],
+      ok: !!s.ok[key],
+      open: !s.ok[key],
+      editLabel: s.edit[key] ? 'Done' : 'Edit',
+      toggleWhy: function () { self.flip('why', key); },
+      toggleEdit: function () { self.flip('edit', key); },
+      accept: function () { self.setOk(key, true); },
+      undo: function () { self.setOk(key, false); }
+    };
+  }
+  img(v) {
+    var src = (typeof v === 'string') ? v.trim() : '';
+    return { src: src, has: !!src, none: !src, border: '1px solid #3A3631' };
+  }
+  renderVals() {
+    var self = this, s = this.state, P = this.props;
+    var a = P.accent ?? '#5ED1BF';
+    if (!/^#[0-9a-fA-F]{6}$/.test(a)) a = '#5ED1BF';
+
+    var changeData = [
+      { tc: '00:41:12', title: 'Shot replaced', detail: '42B take 2 swapped for take 4 · 6s 16f', track: 'V1', left: 18.7, width: 3.0 },
+      { tc: '01:10:06', title: 'Grade warmed', detail: 'Highlights +6%, shadows lifted, approx. +300K', track: 'V1', left: 31.6, width: 2.1 },
+      { tc: '02:03:10', title: 'Trim at cut to lighthouse', detail: '42E shortened by 1s 04f', track: 'V1', left: 55.6, width: 2.9 },
+      { tc: '02:51:00', title: 'Music cue 3M2 extended', detail: 'Fade may now end at 03:20:12', track: 'A2', left: 77.0, width: 13.3, uncertain: true, conf: 58 }
+    ];
+    var changes = changeData.map(function (c, i) {
+      var on = s.active === i;
+      return {
+        tc: c.tc, title: c.title, detail: c.detail, track: c.track, uncertain: !!c.uncertain, conf: c.conf,
+        line: c.uncertain ? 'dashed' : 'solid',
+        left: c.left + '%', width: c.width + '%',
+        active: on,
+        regionBg: c.uncertain ? (on ? a + '26' : a + '12') : (on ? a + '3D' : a + '1F'),
+        regionBorder: c.uncertain ? (on ? a : a + '8C') : (on ? a : a + '55'),
+        rowBg: c.uncertain ? a + '12' : (on ? '#2A2724' : 'transparent'),
+        rowBorder: c.uncertain ? (on ? a : a + '8C') : (on ? '#403C37' : 'transparent'),
+        select: function () { self.setState({ active: i, moved: true, activeComment: -1 }); }
+      };
+    });
+
+    var commentData = [
+      { name: 'Declan Murphy', role: 'Director', when: '11:05', tc: '00:18:05', left: 8.2, text: 'Open on the wider frame. We lose the scale of the cliff in this crop.' },
+      { name: 'Declan Murphy', role: 'Director', when: '11:09', tc: '01:05:14', left: 29.4, text: 'Hold on her face two more beats before we cut to the lighthouse.' },
+      { name: 'Niamh O’Shea', role: 'Colourist', when: '11:31', tc: '01:58:02', left: 53.2, text: 'Sea glitter is clipping here. I’ll pull the highlights back in the next pass.' },
+      { name: 'Tomás Reilly', role: 'Sound mixer', when: '12:02', tc: '03:02:16', left: 82.1, text: 'Gulls are sitting on top of the line. Ducking them 4 dB under dialogue.' }
+    ].slice().sort(function (x, y) { return x.tc < y.tc ? -1 : x.tc > y.tc ? 1 : 0; });
+    var comments = commentData.map(function (c, i) {
+      var on = s.activeComment === i;
+      return Object.assign({}, c, {
+        n: String(i + 1),
+        left: c.left + '%',
+        active: on,
+        pinBg: on ? '#FFFFFF' : '#D9D4CC',
+        pinRing: on ? '0 0 0 2px #141311, 0 0 0 3.5px #FFFFFF' : 'none',
+        rowBg: on ? '#24221F' : 'transparent',
+        select: function () { self.setState({ activeComment: i, moved: true }); }
+      });
+    });
+
+    var playhead;
+    if (s.moved && s.activeComment >= 0) {
+      playhead = { left: commentData[s.activeComment].left + '%', tc: commentData[s.activeComment].tc };
+    } else if (s.moved) {
+      playhead = { left: changeData[s.active].left + '%', tc: changeData[s.active].tc };
+    } else {
+      playhead = { left: '32.8%', tc: '01:12:20' };
+    }
+
+    var ticks = [['00:00', 0], ['00:30', 13.5], ['01:00', 27.0], ['01:30', 40.5], ['02:00', 54.1], ['02:30', 67.6], ['03:00', 81.1], ['03:30', 94.6]]
+      .map(function (t) { return { label: t[0], left: t[1] + '%' }; });
+
+    var tags = [
+      { label: 'Exterior', conf: 99 }, { label: 'Golden hour', conf: 96 },
+      { label: 'Coastline', conf: 97 }, { label: 'Wide shot', conf: 94 },
+      { label: 'Two characters', conf: 91 }, { label: 'Dialogue', conf: 88 }
+    ].map(function (t) { return { label: t.label, conf: t.conf, showConf: t.conf <= 85 }; });
+
+    var loc = this.suggestion('loc');
+
+    var revData = [
+      { key: 'niamh', role: 'Colourist', altRole: 'Assistant colourist', reason: 'grade changed at 01:10:06', avatar: '#6B5E52',
+        options: [['Niamh O’Shea', 'NO'], ['Ruth Kavanagh', 'RK']],
+        whyText: 'v3 changes the grade in one region. Niamh handled grade notes on v1 and v2 and has reviewed 6 of 7 earlier versions of this scene.' },
+      { key: 'tomas', role: 'Sound mixer', altRole: 'Music editor', reason: 'music cue 3M2 extended', avatar: '#5A544D',
+        options: [['Tomás Reilly', 'TR'], ['Siobhán Daly', 'SD']],
+        whyText: 'Cue 3M2 now runs 6 seconds longer and its fade crosses the cut at 03:14:08. Tomás owns the A2 music stem for Episode 3.' }
+    ];
+    var ready = 0, sentCount = 0;
+    var reviewers = revData.map(function (r) {
+      var sg = self.suggestion(r.key);
+      var sent = !!s.sent[r.key];
+      var idx = parseInt(s.pick[r.key] || '0', 10) || 0;
+      var who = r.options[idx] || r.options[0];
+      if (sent) sentCount++; else if (sg.ok) ready++;
+      return Object.assign(sg, {
+        name: who[0], initials: who[1], role: idx === 0 ? r.role : r.altRole,
+        reason: r.reason, avatar: r.avatar, whyText: r.whyText,
+        okLabel: sent ? 'Request sent' : 'Added',
+        canUndo: sg.ok && !sent,
+        border: sg.ok ? '#403C37' : '#4A453F',
+        selId: 'rev-' + r.key,
+        pick: String(idx),
+        options: r.options.map(function (o, i) { return { v: String(i), label: o[0] }; }),
+        onPick: function (e) { var p = Object.assign({}, self.state.pick); p[r.key] = e.target.value; self.setState({ pick: p }); }
+      });
+    });
+    var total = revData.length;
+    var pending = total - sentCount;
+
+    return {
+      accent: a,
+      accentSoft: a + '2E',
+      accentFaint: a + '12',
+      accentLine: a + '8C',
+      frame: this.img(P.frameSrc),
+      thumbs: {
+        harbour: this.img(P.thumbHarbour), cliff: this.img(P.thumbCliff), ferry: this.img(P.thumbFerry),
+        kitchen: this.img(P.thumbKitchen), pier: this.img(P.thumbPier), titles: this.img(P.thumbTitles)
+      },
+      changes: changes,
+      playhead: playhead,
+      ticks: ticks,
+      comments: comments,
+      tags: tags,
+      loc: loc,
+      locText: s.locText,
+      onLoc: function (e) { self.setState({ locText: e.target.value }); },
+      reviewers: reviewers,
+      reviewStatus: pending === 0 ? 'Sent' : (ready > 0 ? ready + ' ready to send' : 'Awaiting you · 0 of ' + total),
+      pendingAny: pending > 0,
+      pendingLabel: pending === 1 ? '1 suggested review not sent' : pending + ' suggested reviews not sent',
+      approveRadius: pending > 0 ? '0 6px 6px 0' : '6px',
+      sendReviews: function () {
+        var sentMap = Object.assign({}, self.state.sent);
+        revData.forEach(function (r) { if (self.state.ok[r.key]) sentMap[r.key] = true; });
+        self.setState({ sent: sentMap });
+      },
+      sendDisabled: ready === 0,
+      sendLabel: ready > 0 ? 'Send review requests (' + ready + ')' : (pending === 0 ? 'Review requests sent' : 'Send review requests'),
+      sendHint: pending === 0 ? 'Both reviewers have been notified with links to their regions.' : (ready > 0 ? 'Each reviewer gets a link to the changed region.' : 'Accept at least one reviewer to send.'),
+      sendBg: ready > 0 ? '#EDEAE4' : 'transparent',
+      sendColor: ready > 0 ? '#141311' : '#B5AFA6',
+      sendBorder: ready > 0 ? '#EDEAE4' : '#4A453F'
+    };
+  }
+}
+
+ProofroomScreen.start(Component);
+</script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=372">
+<title>Proofroom — tag correction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#181715}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid #EDEAE4;outline-offset:2px}
+.pr-input{outline:none}
+.pr-input:focus{border-color:#A39C92 !important;box-shadow:0 0 0 2px #201E1B,0 0 0 4px #EDEAE4}
+.pr-chip-new{animation:prIn .35s ease-out}
+@keyframes prIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.pr-chip-new{animation:none}}
+</style>
+<style>html,body{margin:0;background:#181715}</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="screen">
+<div style="width: 372px; box-sizing: border-box; padding: 24px 16px; background: #181715; color: #EDEAE4; font-family: 'Hanken Grotesk', 'Helvetica Neue', sans-serif; font-size: 13px; line-height: 1.45; -webkit-font-smoothing: antialiased">
+  <section aria-label="Tags" style="background: #201E1B; border: 1px solid #2E2B28; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; align-items: center; justify-content: space-between">
+      <h3 style="margin: 0; font-size: 13px; font-weight: 600">Tags</h3>
+      <span style="font-size: 12px; color: #A39C92">{{headerNote}}</span>
+    </div>
+    <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px">
+      <sc-for list="{{tags}}" as="t" hint-placeholder-count="6">
+        <li style="display: flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 999px; background: #2B2825; font-size: 12px"><span style="width: 5px; height: 5px; border-radius: 50%; background: {{accent}}"></span>{{t}}</li>
+      </sc-for>
+      <sc-if value="{{isCorrected}}" hint-placeholder-val="{{ false }}">
+        <li class="pr-chip-new" style="display: flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 999px; background: #2B2825; font-size: 12px">
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="#EDEAE4" stroke-width="1.6" aria-hidden="true"><path d="M2.5 6.5l2.2 2.2L9.5 3.5"></path></svg>{{chipLabel}}
+        </li>
+      </sc-if>
+    </ul>
+
+    <sc-if value="{{isUncertain}}" hint-placeholder-val="{{ true }}">
+      <div style="border: 1.5px dashed {{accentLine}}; border-radius: 8px; padding: 12px; background: {{accentFaint}}; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px">
+          <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: {{accent}}">Uncertain · confirm?</span>
+          <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; color: #D9D4CC">62% confidence</span>
+        </div>
+        <p style="margin: 0; font-size: 13px; color: #EDEAE4">Location: <strong style="font-weight: 600">Hook Head, Co. Wexford</strong></p>
+        <sc-if value="{{why}}" hint-placeholder-val="{{ false }}">
+          <p id="why-text" style="margin: 0; font-size: 12px; color: #C9C3BA; padding-top: 8px; border-top: 1px solid #36322E">The lighthouse silhouette and its single dark band match 3 stills in your <em>Ep3 / Locations</em> folder. Haze near the horizon lowered confidence. Next closest: Loop Head, Co. Clare (24%).</p>
+        </sc-if>
+        <div style="display: flex; gap: 6px">
+          <button type="button" onClick="{{accept}}" style="height: 30px; padding: 0 12px; background: {{accent}}; color: #10110F; border: 0; border-radius: 6px; font-size: 12px; font-weight: 600">Accept</button>
+          <button type="button" onClick="{{startEdit}}" style="height: 30px; padding: 0 12px; background: transparent; color: #EDEAE4; border: 1px solid #4A453F; border-radius: 6px; font-size: 12px">Edit</button>
+          <button type="button" onClick="{{toggleWhy}}" aria-expanded="{{why}}" style="height: 30px; padding: 0 12px; background: transparent; color: #D9D4CC; border: 0; border-radius: 6px; font-size: 12px; text-decoration: underline; text-underline-offset: 3px">Why?</button>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isEditing}}" hint-placeholder-val="{{ false }}">
+      <div style="border: 1.5px dashed {{accentLine}}; border-radius: 8px; padding: 12px; background: {{accentFaint}}; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px">
+          <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: {{accent}}">Edit location tag</span>
+          <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; color: #D9D4CC">62% confidence</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <label for="loc-edit" style="font-size: 12px; color: #B5AFA6">Location</label>
+          <input id="loc-edit" class="pr-input" type="text" value="{{draft}}" onChange="{{onDraft}}" onKeydown="{{onKey}}" aria-describedby="loc-help" autocomplete="off" style="height: 34px; box-sizing: border-box; padding: 0 10px; background: #141311; border: 1px solid #4A453F; border-radius: 6px; color: #EDEAE4; font-family: inherit; font-size: 13px; caret-color: #EDEAE4">
+          <span id="loc-help" style="font-size: 12px; color: #A39C92">Assist suggested: Hook Head, Co. Wexford</span>
+        </div>
+        <div style="display: flex; gap: 6px">
+          <button type="button" onClick="{{save}}" style="height: 30px; padding: 0 12px; background: {{accent}}; color: #10110F; border: 0; border-radius: 6px; font-size: 12px; font-weight: 600">Save</button>
+          <button type="button" onClick="{{cancel}}" style="height: 30px; padding: 0 12px; background: transparent; color: #EDEAE4; border: 1px solid #4A453F; border-radius: 6px; font-size: 12px">Cancel</button>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isCorrected}}" hint-placeholder-val="{{ false }}">
+      <div role="status" style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding-top: 10px; border-top: 1px solid #2E2B28">
+        <p style="margin: 0; font-size: 12px; color: #B5AFA6">{{note}}</p>
+        <button type="button" onClick="{{undo}}" style="flex: none; background: transparent; border: 0; padding: 0; color: #EDEAE4; font-size: 12px; text-decoration: underline; text-underline-offset: 3px">Undo</button>
+      </div>
+    </sc-if>
+  </section>
+</div>
+</template>
+<script src="js/proofroom-runtime.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { mode: 'uncertain', why: false, draft: 'Hook Head Lighthouse, Co. Wexford', value: '', how: '' };
+    this.focusNext = false;
+  }
+  componentDidUpdate() {
+    if (this.focusNext) {
+      this.focusNext = false;
+      var el = document.getElementById('loc-edit');
+      if (el) { el.focus(); var n = el.value.length; try { el.setSelectionRange(n, n); } catch (e) {} }
+    }
+  }
+  renderVals() {
+    var self = this, s = this.state;
+    var a = this.props.accent ?? '#5ED1BF';
+    var save = function () {
+      var v = (self.state.draft || '').trim() || 'Hook Head, Co. Wexford';
+      self.setState({ mode: 'corrected', value: v, how: 'edited' });
+    };
+    return {
+      accent: a, accentFaint: a + '12', accentLine: a + '8C',
+      tags: ['Exterior', 'Golden hour', 'Coastline', 'Wide shot', 'Two characters', 'Dialogue'],
+      isUncertain: s.mode === 'uncertain',
+      isEditing: s.mode === 'editing',
+      isCorrected: s.mode === 'corrected',
+      headerNote: s.mode === 'corrected' ? '7 tags · all confirmed' : '7 detected · 1 needs you',
+      why: s.why,
+      draft: s.draft,
+      chipLabel: (s.value || '').split(',')[0].trim(),
+      note: s.how === 'edited'
+        ? 'Corrected by you · Assist will suggest this for other SC42 takes'
+        : 'Confirmed by you · Assist will use this for other SC42 takes',
+      accept: function () { self.setState({ mode: 'corrected', value: 'Hook Head, Co. Wexford', how: 'accepted', why: false }); },
+      startEdit: function () { self.focusNext = true; self.setState({ mode: 'editing', why: false }); },
+      toggleWhy: function () { self.setState({ why: !self.state.why }); },
+      onDraft: function (e) { self.setState({ draft: e.target.value }); },
+      onKey: function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); save(); }
+        if (e.key === 'Escape') { e.preventDefault(); self.setState({ mode: 'uncertain' }); }
+      },
+      save: save,
+      cancel: function () { self.setState({ mode: 'uncertain' }); },
+      undo: function () { self.setState({ mode: 'uncertain', value: '', how: '', draft: 'Hook Head Lighthouse, Co. Wexford' }); }
+    };
+  }
+}
+
+ProofroomScreen.start(Component);
+</script>
+</body>
+</html>

@@ -51,11 +51,12 @@
       </aside>
 
       <figure class="fig">
-        <div class="plate">
+        <div class="plate live" data-proofroom="proofroom/review.html" data-width="1440" data-height="1180" data-min-width="640"
+             data-title="Proofroom review workspace, live prototype">
           <img src="img/proofroom-workspace.webp" width="2400" height="1967" loading="lazy"
                alt="The review workspace. Versions on the left, the player and a timeline marking four AI-detected changes in the centre, and the Assist panel on the right.">
         </div>
-        <figcaption>The review workspace. Everything the AI found lives in one panel, in one colour, so people learn that teal means "the AI did this".</figcaption>
+        <figcaption>The review workspace. Everything the AI found lives in one panel, in one colour, so people learn that teal means "the AI did this". <span data-live-hint hidden>It's live: click a change to move the playhead, or open "Split v2 | v3" to compare.</span></figcaption>
       </figure>
 
       <section class="chapter" aria-labelledby="behaviour">
@@ -98,20 +99,20 @@
       </section>
 
       <section class="fig" aria-label="Correcting the AI">
-        <div class="strip">
-          <figure>
-            <div class="plate"><img src="img/tags-1-uncertain.webp" width="744" height="660" loading="lazy" alt="Tags card with an uncertain location tag, Hook Head, at 62% confidence, and Accept, Edit and Why options."></div>
-            <figcaption><span class="step">1</span>The AI isn't sure, so it says so and asks.</figcaption>
-          </figure>
-          <figure>
-            <div class="plate"><img src="img/tags-2-editing.webp" width="744" height="660" loading="lazy" alt="The location tag being edited to Hook Head Lighthouse, with the AI's original suggestion shown underneath."></div>
-            <figcaption><span class="step">2</span>You correct it. Its original guess stays visible.</figcaption>
-          </figure>
-          <figure>
-            <div class="plate"><img src="img/tags-3-corrected.webp" width="744" height="660" loading="lazy" alt="The corrected tag marked with a check, and a note that Assist will suggest it for other takes, with Undo."></div>
-            <figcaption><span class="step">3</span>It remembers the fix for the next takes, and you can undo it.</figcaption>
-          </figure>
-        </div>
+        <figure class="tryit">
+          <div class="plate live" data-proofroom="proofroom/tag-flow.html" data-width="372" data-height="330"
+               data-title="Tags card with an uncertain location tag, live prototype">
+            <img src="img/tags-1-uncertain.webp" width="744" height="660" loading="lazy" alt="Tags card with an uncertain location tag, Hook Head, at 62% confidence, and Accept, Edit and Why options.">
+          </div>
+          <figcaption>
+            <ol class="tryit-steps">
+              <li><span class="step">1</span>The AI isn't sure, so it says so and asks.</li>
+              <li><span class="step">2</span>You correct it. Its original guess stays visible.</li>
+              <li><span class="step">3</span>It remembers the fix for the next takes, and you can undo it.</li>
+            </ol>
+            <p class="live-hint" data-live-hint hidden>Try it: press Edit, change the location and save, then undo.</p>
+          </figcaption>
+        </figure>
       </section>
 
       <section class="fig detail" aria-label="Details">
@@ -132,11 +133,12 @@
         </div>
       </section>
       <figure class="fig" style="padding-top:clamp(32px,5vw,48px)">
-        <div class="plate">
+        <div class="plate live" data-proofroom="proofroom/compare.html" data-width="1440" data-height="1040" data-min-width="640"
+             data-title="Proofroom version comparison, live prototype">
           <img src="img/proofroom-compare.webp" width="2400" height="1733" loading="lazy"
                alt="Version comparison. A wipe splits the frame: v2 on the left is cool with blown sea glare, v3 on the right is warm. Below, v2 and v3 timelines are stacked with matched changes linked.">
         </div>
-        <figcaption>The wipe sits on the grade change, so the problem in v2 and the fix in v3 are visible in one frame.</figcaption>
+        <figcaption>The wipe sits on the grade change, so the problem in v2 and the fix in v3 are visible in one frame. <span data-live-hint hidden>Drag the divider, and click a change to see what moved.</span></figcaption>
       </figure>
 
       <section class="chapter" aria-labelledby="mobile">
@@ -168,6 +170,7 @@
       <p>Designed and built by me, with Claude and Cursor.</p>
     </footer>
   </div>
+  <script src="proofroom/js/proofroom-embed.js" defer></script>
   <script src="pen.js" defer></script>
 </body>
 </html>
