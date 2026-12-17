@@ -47,13 +47,6 @@
 
       <p class="reframe">The form wasn't the problem. The whole flow assumed nothing would go wrong: no forgotten ID, no timeout, no interruption. For people who log in a few times a year, forgetting is the normal case, so I redesigned around recovery.</p>
 
-      <figure class="fig before">
-        <div class="plate">
-          <img src="img/icici-before.webp" width="634" height="313" loading="lazy" alt="The original ICICI net banking login: a single User ID and password form.">
-        </div>
-        <figcaption>The login I inherited: one way in, and nowhere to go if you'd forgotten your User ID.</figcaption>
-      </figure>
-
       <section class="chapter" aria-labelledby="paths">
         <h2 id="paths">From one way in to a way back</h2>
         <div class="prose">
@@ -81,12 +74,16 @@
         </div>
       </section>
 
-      <figure class="fig">
-        <div class="plate">
-          <img src="img/icici-login.webp" width="2096" height="1266" loading="lazy" alt="Redesigned ICICI login with User ID and Mobile Number tabs given equal weight.">
-        </div>
-        <figcaption>The new login gives User ID and mobile number equal weight. Both go through the same security checks, so neither feels like a lesser way in.</figcaption>
-      </figure>
+      <section class="fig pair twin" aria-label="The login, before and after">
+        <figure>
+          <div class="plate"><img src="img/icici-before.webp" width="634" height="313" loading="lazy" alt="The original ICICI net banking login: a single User ID and password form."></div>
+          <figcaption><span class="step">Before</span>One way in, and nowhere to go if you'd forgotten your User ID.</figcaption>
+        </figure>
+        <figure>
+          <div class="plate"><img src="img/icici-login.webp" width="2096" height="1266" loading="lazy" alt="Redesigned ICICI login with User ID and Mobile Number tabs given equal weight."></div>
+          <figcaption><span class="step">After</span>User ID and mobile number get equal weight. Both go through the same security checks, so neither feels like a lesser way in.</figcaption>
+        </figure>
+      </section>
 
       <section class="chapter" aria-labelledby="flows">
         <h2 id="flows">One decision per screen</h2>
@@ -112,7 +109,7 @@
       </section>
       <figure class="fig" style="padding-top:24px">
         <div class="plate">
-          <img src="img/icici-dashboard.webp" width="1920" height="1974" loading="lazy" alt="Net banking dashboard after login: balances, financial health score, loans, recent transactions, credit cards, bills, insurance and investments.">
+          <img src="img/icici-dashboard-top.webp" width="1920" height="1120" loading="lazy" alt="Net banking dashboard after login: balances, financial health score, loans, recent transactions, credit cards, bills, insurance and investments.">
         </div>
         <figcaption>Where you land: the redesigned dashboard, built from the same design system as the login.</figcaption>
       </figure>
@@ -129,18 +126,16 @@
           <p>Every heuristic review flagged web and mobile behaving differently, at exactly the moment people needed to trust the bank. So I built ICICI's design system from scratch: token architecture, 80+ components and documentation, held to WCAG 2.1 AA and adopted by other engineering teams.</p>
         </div>
       </section>
-      <figure class="fig" style="padding-top:clamp(32px,5vw,48px)">
-        <div class="plate" style="max-width:905px;background:#fff">
-          <img src="img/icici-system-1.webp" width="905" height="690" loading="lazy" alt="Design system overview: a sidebar of 20+ components and a grid previewing accordion, button, checkbox, contained list, content switcher, data table, date picker, dropdown and form.">
-        </div>
-        <figcaption>The component library behind login, verification and every screen after them, from accordions to tooltips.</figcaption>
-      </figure>
-      <figure class="fig" style="padding-top:24px">
-        <div class="plate" style="max-width:960px;background:#fff">
-          <img src="img/icici-system-2.webp" width="1600" height="1741" loading="lazy" alt="Button documentation: usage, when not to use, primary, secondary, tertiary and danger variants, and anatomy with exact size, radius, colour and type specs.">
-        </div>
-        <figcaption>Every component is documented the same way: when to use it, when not to, its variants and its exact specs. The consistent version is also the easiest one to reuse.</figcaption>
-      </figure>
+      <section class="fig pair twin" style="padding-top:clamp(32px,5vw,48px)" aria-label="The design system">
+        <figure>
+          <div class="plate"><img src="img/icici-system-1.webp" width="905" height="690" loading="lazy" alt="Design system overview: a sidebar of 20+ components and a grid previewing accordion, button, checkbox, contained list, content switcher, data table, date picker, dropdown and form."></div>
+          <figcaption>The component library behind login, verification and every screen after them.</figcaption>
+        </figure>
+        <figure>
+          <div class="plate"><img src="img/icici-system-2.webp" width="1600" height="1741" loading="lazy" alt="Button documentation: usage, when not to use, primary, secondary, tertiary and danger variants, and anatomy with exact size, radius, colour and type specs."></div>
+          <figcaption>Every component is documented the same way: when to use it, when not to, its variants and its exact specs.</figcaption>
+        </figure>
+      </section>
 
       <section class="chapter" aria-labelledby="impact">
         <h2 id="impact">What changed after launch</h2>
