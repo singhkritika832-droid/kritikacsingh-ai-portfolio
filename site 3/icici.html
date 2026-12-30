@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ICICI Bank, a login designed around forgetting login details — Kritika Singh</title>
+  <meta name="description" content="Redesigning ICICI Bank's net banking login and verification around recovery: verification completion rose from 60% to 82%.">
+  <meta property="og:title" content="ICICI Bank — Kritika Singh">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/CrimsonPro-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-head">
+      <a class="name" href="/">Kritika Singh</a>
+      <nav aria-label="Main">
+        <a href="/">Work</a>
+        <a href="about.html">About</a>
+      </nav>
+    </header>
+
+    <main>
+      <header class="cs-head">
+        <p class="project">ICICI Bank</p>
+        <h1>Designing a bank login around forgetting login details.</h1>
+        <dl class="facts">
+          <div><dt>Role</dt><dd>UX Designer at Sparklin Innovation, for ICICI Bank</dd></div>
+          <div><dt>When</dt><dd>2022, three months</dd></div>
+          <div><dt>Platforms</dt><dd>Net banking on web and mobile</dd></div>
+          <div><dt>Worked with</dt><dd>Product, engineering, QA</dd></div>
+        </dl>
+      </header>
+
+      <section class="story">
+        <div>
+          <h2>Starting point</h2>
+          <p>ICICI is India's largest private-sector bank, with 79M+ retail customers. Most of them open net banking only every few months, yet the login assumed they'd remember a User ID, get through one long form in a single go, and never time out. "Forgot User ID" was the biggest onboarding support ticket, and only 60% of people finished verification.</p>
+        </div>
+        <div>
+          <h2>Outcome</h2>
+          <p>A login with two ways in, recovery without leaving the screen, and verification split into steps that save as you go, all built on a new design system shared by web and mobile. Verification completion rose from 60% to 82%, onboarding got 25% faster, and time to first transaction fell 35%.</p>
+        </div>
+      </section>
+
+      <p class="reframe">The form wasn't the problem. The whole flow assumed nothing would go wrong: no forgotten ID, no timeout, no interruption. For people who log in a few times a year, forgetting is the normal case, so I redesigned around recovery.</p>
+
+      <section class="chapter" aria-labelledby="paths">
+        <h2 id="paths">From one way in to a way back</h2>
+        <div class="prose">
+          <p>I ran 20+ interviews and 7 heuristic reviews across web and mobile, and traced the funnel and support tickets. They pointed at the same moment: someone who can't remember their User ID has no way forward.</p>
+        </div>
+        <div class="paths">
+          <div class="cell">
+            <h3>Before</h3>
+            <ol class="route">
+              <li>Enter User ID</li>
+              <li>Can't remember it</li>
+              <li class="dead">Call support, or give up</li>
+            </ol>
+            <p class="label">One long verification form. An error or timeout anywhere erased everything.</p>
+          </div>
+          <div class="cell">
+            <h3>After</h3>
+            <ol class="route">
+              <li>Log in with User ID, or with your registered mobile number</li>
+              <li>Forgot your ID? Get it right there, using your bank account, debit, credit or travel card</li>
+              <li class="ok">Back in, without a phone call</li>
+            </ol>
+            <p class="label">Verification on separate screens. Each step saves, and you can see how much is left.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="fig pair twin" aria-label="The login, before and after">
+        <figure>
+          <div class="plate"><img src="img/icici-before.webp" width="634" height="313" loading="lazy" alt="The original ICICI net banking login: a single User ID and password form."></div>
+          <figcaption><span class="step">Before</span>One way in, and nowhere to go if you'd forgotten your User ID.</figcaption>
+        </figure>
+        <figure>
+          <div class="plate"><img src="img/icici-login.webp" width="2096" height="1266" loading="lazy" alt="Redesigned ICICI login with User ID and Mobile Number tabs given equal weight."></div>
+          <figcaption><span class="step">After</span>User ID and mobile number get equal weight. Both go through the same security checks, so neither feels like a lesser way in.</figcaption>
+        </figure>
+      </section>
+
+      <section class="chapter" aria-labelledby="flows">
+        <h2 id="flows">One decision per screen</h2>
+        <div class="prose">
+          <p>Interviews named session timeouts as the biggest frustration. Losing everything read as the bank losing track of you. Splitting login into single screens meant an error or timeout only cost one step, and each screen asks for just one thing.</p>
+        </div>
+      </section>
+      <section class="fig" style="padding-top:clamp(32px,5vw,48px)" aria-label="Logging in with a User ID">
+        <div class="strip" data-motion-group>
+          <figure>
+            <div class="plate"><video data-motion src="media/icici-step1.mp4" poster="img/icici-uid-1.webp" width="900" height="725" muted playsinline preload="none" aria-label="Login panel with User ID and Mobile Number tabs, an empty User ID field and a disabled Proceed button."></video></div>
+            <figcaption><span class="step">1</span>Only the User ID. Proceed stays off until there's something to send.</figcaption>
+          </figure>
+          <figure>
+            <div class="plate"><video data-motion src="media/icici-step2.mp4" poster="img/icici-uid-2.webp" width="900" height="725" muted playsinline preload="none" aria-label="The User ID filled in and the Proceed button now active."></video></div>
+            <figcaption><span class="step">2</span>Once it's filled, Proceed turns on.</figcaption>
+          </figure>
+          <figure>
+            <div class="plate"><video data-motion src="media/icici-step3.mp4" poster="img/icici-uid-3.webp" width="900" height="725" muted playsinline preload="none" aria-label="Password step showing the customer's name and photo, a masked User ID with Edit, a Show password toggle, a Go directly to menu and a Securely login button."></video></div>
+            <figcaption><span class="step">3</span>Your name and photo confirm it's your account before you type a password. Choose where to land, then log in.</figcaption>
+          </figure>
+        </div>
+      </section>
+      <figure class="fig" style="padding-top:24px">
+        <div class="plate">
+          <img src="img/icici-dashboard-top.webp" width="1920" height="1120" loading="lazy" alt="Net banking dashboard after login: balances, financial health score, loans, recent transactions, credit cards, bills, insurance and investments.">
+        </div>
+        <figcaption>Where you land: the redesigned dashboard, built from the same design system as the login.</figcaption>
+      </figure>
+      <figure class="fig" style="padding-top:24px">
+        <div class="plate">
+          <img src="img/icici-flow-mobile.webp" width="2800" height="1127" loading="lazy" alt="Nine screens of the mobile number login: country code and mobile number, ATM PIN, verifying and verified PIN, one-time password, then the dashboard.">
+        </div>
+        <figcaption>The second way in, for anyone without their User ID: mobile number, then ATM PIN, then a one-time password, reaching the same dashboard. Each screen confirms the step before it, so you always know where you are.</figcaption>
+      </figure>
+
+      <section class="chapter" aria-labelledby="system">
+        <h2 id="system">A design system underneath it all</h2>
+        <div class="prose">
+          <p>Every heuristic review flagged web and mobile behaving differently, at exactly the moment people needed to trust the bank. So I built ICICI's design system from scratch: token architecture, 80+ components and documentation, held to WCAG 2.1 AA and adopted by other engineering teams.</p>
+        </div>
+      </section>
+      <section class="fig pair twin" style="padding-top:clamp(32px,5vw,48px)" aria-label="The design system">
+        <figure>
+          <div class="plate"><img src="img/icici-system-1.webp" width="905" height="690" loading="lazy" alt="Design system overview: a sidebar of 20+ components and a grid previewing accordion, button, checkbox, contained list, content switcher, data table, date picker, dropdown and form."></div>
+          <figcaption>The component library behind login, verification and every screen after them.</figcaption>
+        </figure>
+        <figure>
+          <div class="plate"><img src="img/icici-system-2.webp" width="1600" height="1741" loading="lazy" alt="Button documentation: usage, when not to use, primary, secondary, tertiary and danger variants, and anatomy with exact size, radius, colour and type specs."></div>
+          <figcaption>Every component is documented the same way: when to use it, when not to, its variants and its exact specs.</figcaption>
+        </figure>
+      </section>
+
+      <section class="chapter" aria-labelledby="impact">
+        <h2 id="impact">What changed after launch</h2>
+        <dl class="stats">
+          <div><dt>82%</dt><dd>verification completion, up from 60%</dd></div>
+          <div><dt>25%</dt><dd>less time to complete onboarding</dd></div>
+          <div><dt>35%</dt><dd>less time to a first transaction</dd></div>
+          <div><dt>80+</dt><dd>components in a design system shared by web and mobile</dd></div>
+        </dl>
+      </section>
+
+      <nav class="next" aria-label="More">
+        <a href="stuck.html">Previous: When the AI is stuck</a>
+        <a href="hazedawn.html">Next: Hazedawn</a>
+      </nav>
+    </main>
+
+    <footer class="site-foot">
+      <ul>
+        <li><a href="mailto:singhkritika832@gmail.com">singhkritika832@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/kritikasinghdesigner">LinkedIn</a></li>
+        <li><a href="https://github.com/kritikacsingh-ai">GitHub</a></li>
+      </ul>
+      <p>Designed and built by me, with Claude and Cursor.</p>
+    </footer>
+  </div>
+  <script src="motion.js" defer></script>
+  <script src="pen.js" defer></script>
+</body>
+</html>
