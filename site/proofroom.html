@@ -41,21 +41,23 @@
         </div>
         <div>
           <h2>Outcome</h2>
-          <p>A review workspace where the AI does the sorting but people stay in charge. It shows how sure it is, and it asks before anything reaches another person. After four rounds of usability testing, editing cycles were 65% faster and task completion reached 92%.</p>
+          <p>A review workspace where the AI does the sorting, people stay in charge, and the interface steps back so the film’s colors, framing, and sound remain the focus. It shows how sure it is, and it asks before anything reaches another person. After four rounds of usability testing, editing cycles were 65% faster and task completion reached 92%.</p>
         </div>
       </section>
 
       <aside class="note">
-        <p>The original product is no longer online, so these screens are recreated and refined from my original designs, rebuilt with Figma, Claude and Cursor. The outcomes above come from the version that shipped.</p>
+        <p>When the original product sunsetted, I rebuilt the core workspace in production code using Figma, Claude, and Cursor to preserve the interaction model and extend it to mobile. The outcomes above come from the version that shipped.</p>
       </aside>
 
       <figure class="fig">
+        <div class="stage"><span class="try" data-live-hint hidden>Interactive — Try it</span>
         <div class="plate live" data-proofroom="proofroom/review.html" data-width="1440" data-height="1180" data-min-width="640"
              data-title="Proofroom review workspace, live prototype">
           <img src="img/proofroom-workspace.webp" width="2400" height="1967" loading="lazy"
                alt="The review workspace. Versions on the left, the player and a timeline marking four AI-detected changes in the centre, and the Assist panel on the right.">
         </div>
-        <figcaption>The review workspace. Everything the AI found lives in one panel, in one colour, so people learn that teal means "the AI did this". <span data-live-hint hidden>It's live: click a change to move the playhead, or open "Split v2 | v3" to compare.</span></figcaption>
+        </div>
+        <figcaption>The workspace uses a quiet, neutral palette so it never competes with color grading on screen. Everything the AI found lives in one panel, in a single teal accent, so editors can spot AI input at a glance without visual clutter. <span data-live-hint hidden>It's live: click a change to move the playhead, or open "Split v2 | v3" to compare.</span></figcaption>
       </figure>
 
       <section class="chapter" aria-labelledby="behaviour">
@@ -65,33 +67,29 @@
         </div>
 
         <div class="behaviour">
-          <div class="matrix" role="table" aria-label="How Assist behaves, by confidence and by who an action affects">
-            <span class="corner" aria-hidden="true"></span>
-            <span class="axis axis-x" role="columnheader">Confident</span>
-            <span class="axis axis-x" role="columnheader">Unsure</span>
-
-            <span class="axis axis-y" role="rowheader">Only affects you</span>
-            <div class="cell" role="cell" data-q="Confident, only affects you">
-              <h3>Applies it quietly</h3>
-              <p>No score shown. One click to undo.</p>
-              <span class="eg">Tags like Exterior, Golden hour</span>
-            </div>
-            <div class="cell ask" role="cell" data-q="Unsure, only affects you">
+          <div class="mx">
+            <p class="mx-x" aria-hidden="true"><span>Low confidence (Unsure)</span><i></i><span>High confidence (Confident)</span></p>
+            <p class="mx-y" aria-hidden="true">Private impact (Only affects you)</p>
+            <div class="mx-cell a" data-q="Unsure, only affects you">
               <h3>Asks you to confirm</h3>
               <p>Shows its confidence, explains why, and lets you fix it.</p>
-              <span class="eg">Location tag at 62%</span>
+              <div class="mx-ui"><span class="chip dash">Location: Hook Head • 62%</span><span class="mini">Accept</span><span class="mini">Edit</span></div>
             </div>
-
-            <span class="axis axis-y" role="rowheader">Reaches other people</span>
-            <div class="cell" role="cell" data-q="Confident, reaches other people">
-              <h3>Drafts it, then waits</h3>
-              <p>Nothing is sent until you accept.</p>
-              <span class="eg">Suggested reviewers</span>
+            <div class="mx-cell b" data-q="Confident, only affects you">
+              <h3>Applies it quietly</h3>
+              <p>No score shown. One click to undo.</p>
+              <div class="mx-ui"><span class="chip soft">Exterior · Golden hour <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" role="img" aria-label="Undo"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg></span></div>
             </div>
-            <div class="cell" role="cell" data-q="Unsure, reaches other people">
+            <p class="mx-y low" aria-hidden="true">Shared impact (Reaches other people)</p>
+            <div class="mx-cell c" data-q="Unsure, reaches other people">
               <h3>Flags it, suggests nothing</h3>
               <p>Points at the change and leaves the decision to you.</p>
-              <span class="eg">Music cue change at 58%</span>
+              <div class="mx-ui"><span class="tl" aria-hidden="true"><i></i></span><span class="tl-label">Music cue change · 58%</span></div>
+            </div>
+            <div class="mx-cell d" data-q="Confident, reaches other people">
+              <h3>Drafts it, then waits</h3>
+              <p>Nothing is sent until you accept.</p>
+              <div class="mx-ui"><span class="draft">2 suggested reviewers ready <span class="mini solid">Send draft</span></span></div>
             </div>
           </div>
         </div>
@@ -99,10 +97,12 @@
 
       <section class="fig" aria-label="Correcting the AI">
         <figure class="tryit">
-          <div class="plate live" data-proofroom="proofroom/tag-flow.html" data-width="372" data-height="330"
+          <div class="stage narrow"><span class="try" data-live-hint hidden>Interactive — Try it</span>
+        <div class="plate live" data-proofroom="proofroom/tag-flow.html" data-width="372" data-height="330"
                data-title="Tags card with an uncertain location tag, live prototype">
             <img src="img/tags-1-uncertain.webp" width="744" height="660" loading="lazy" alt="Tags card with an uncertain location tag, Hook Head, at 62% confidence, and Accept, Edit and Why options.">
           </div>
+        </div>
           <figcaption>
             <ol class="tryit-steps">
               <li><span class="step">1</span>The AI isn't sure, so it says so and asks.</li>
@@ -132,10 +132,12 @@
         </div>
       </section>
       <figure class="fig" style="padding-top:clamp(32px,5vw,48px)">
+        <div class="stage"><span class="try" data-live-hint hidden>Interactive — Try it</span>
         <div class="plate live" data-proofroom="proofroom/compare.html" data-width="1440" data-height="1040" data-min-width="640"
              data-title="Proofroom version comparison, live prototype">
           <img src="img/proofroom-compare.webp" width="2400" height="1733" loading="lazy"
                alt="Version comparison. A wipe splits the frame: v2 on the left is cool with blown sea glare, v3 on the right is warm. Below, v2 and v3 timelines are stacked with matched changes linked.">
+        </div>
         </div>
         <figcaption>The wipe sits on the grade change, so the problem in v2 and the fix in v3 are visible in one frame. <span data-live-hint hidden>Drag the divider, and click a change to see what moved.</span></figcaption>
       </figure>
@@ -154,9 +156,23 @@
         <figcaption>Part of the revisited version: the original was desktop only.</figcaption>
       </figure>
 
+      <section class="chapter" aria-labelledby="system">
+        <h2 id="system">Design system &amp; tokens</h2>
+        <ul class="tokens">
+          <li><i class="sw neutral"></i><b>Neutral Canvas</b><span>Recedes behind the footage.</span></li>
+          <li><i class="sw teal"></i><b>Teal AI Accent</b><span>Marks what the AI did.</span></li>
+          <li><i class="sw unsure"></i><b>Dashed Uncertainty State</b><span>The AI isn’t sure. Check it.</span></li>
+        </ul>
+        <div class="adapt">
+          <figure><div class="assist wide"><b>Assist</b><span>2 suggested reviewers ready</span><span class="mini solid">Send draft</span></div><figcaption>Desktop: one row in the side panel.</figcaption></figure>
+          <span class="arrow" aria-hidden="true">→</span>
+          <figure><div class="assist phone"><b>Assist</b><span>2 suggested reviewers ready</span><span class="mini solid">Send draft</span></div><figcaption>Mobile: stacked, with a full-width action.</figcaption></figure>
+        </div>
+      </section>
+
       <nav class="next" aria-label="More">
         <a href="/">All work</a>
-        <a href="hazedawn.html">Next: Hazedawn</a>
+        <a href="stuck.html">Next: When the AI is stuck</a>
       </nav>
     </main>
 
