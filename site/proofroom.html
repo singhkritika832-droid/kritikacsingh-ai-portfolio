@@ -157,16 +157,39 @@
       </figure>
 
       <section class="chapter" aria-labelledby="system">
-        <h2 id="system">Design system &amp; tokens</h2>
-        <ul class="tokens">
-          <li><i class="sw neutral"></i><b>Neutral Canvas</b><span>Recedes behind the footage.</span></li>
-          <li><i class="sw teal"></i><b>Teal AI Accent</b><span>Marks what the AI did.</span></li>
-          <li><i class="sw unsure"></i><b>Dashed Uncertainty State</b><span>The AI isn’t sure. Check it.</span></li>
-        </ul>
-        <div class="adapt">
-          <figure><div class="assist wide"><b>Assist</b><span>2 suggested reviewers ready</span><span class="mini solid">Send draft</span></div><figcaption>Desktop: one row in the side panel.</figcaption></figure>
-          <span class="arrow" aria-hidden="true">→</span>
-          <figure><div class="assist phone"><b>Assist</b><span>2 suggested reviewers ready</span><span class="mini solid">Send draft</span></div><figcaption>Mobile: stacked, with a full-width action.</figcaption></figure>
+        <h2 id="system">The design system behind it</h2>
+        <div class="prose"><p>Built in Figma for a dark workspace, so the footage stays the brightest thing on screen. Choose a board.</p></div>
+        <div class="ds">
+          <input type="radio" name="ds" id="ds-color" checked><label for="ds-color">Colour</label>
+          <input type="radio" name="ds" id="ds-type"><label for="ds-type">Type</label>
+          <input type="radio" name="ds" id="ds-spacing"><label for="ds-spacing">Spacing</label>
+          <input type="radio" name="ds" id="ds-shape"><label for="ds-shape">Shape</label>
+          <input type="radio" name="ds" id="ds-components"><label for="ds-components">Components</label>
+          <input type="radio" name="ds" id="ds-assist"><label for="ds-assist">Assist and mobile</label>
+          <figure class="ds-panel p-color">
+            <div class="ds-scroll" tabindex="0"><img src="img/ds-color.webp" width="1280" height="832" loading="lazy" alt="Proofroom design system, colour. Warm neutrals frame the footage. Teal marks Assist, sand marks reviews still pending."></div>
+            <figcaption>Warm neutrals frame the footage. Teal marks Assist, sand marks reviews still pending. <a href="img/ds-color.webp">Open full size</a></figcaption>
+          </figure>
+          <figure class="ds-panel p-type">
+            <div class="ds-scroll" tabindex="0"><img src="img/ds-type.webp" width="1280" height="766" loading="lazy" alt="Proofroom design system, type. An Inter hierarchy for desktop and mobile, with monospaced timecode."></div>
+            <figcaption>An Inter hierarchy for desktop and mobile, with monospaced timecode. <a href="img/ds-type.webp">Open full size</a></figcaption>
+          </figure>
+          <figure class="ds-panel p-spacing">
+            <div class="ds-scroll" tabindex="0"><img src="img/ds-spacing.webp" width="1280" height="507" loading="lazy" alt="Proofroom design system, spacing. One spacing scale from 4 to 64 px, and a 48 px control height."></div>
+            <figcaption>One spacing scale from 4 to 64 px, and a 48 px control height. <a href="img/ds-spacing.webp">Open full size</a></figcaption>
+          </figure>
+          <figure class="ds-panel p-shape">
+            <div class="ds-scroll" tabindex="0"><img src="img/ds-shape.webp" width="1280" height="240" loading="lazy" alt="Proofroom design system, shape. Three corner radii: controls, panels and pills."></div>
+            <figcaption>Three corner radii: controls, panels and pills. <a href="img/ds-shape.webp">Open full size</a></figcaption>
+          </figure>
+          <figure class="ds-panel p-components">
+            <div class="ds-scroll" tabindex="0"><img src="img/ds-components.webp" width="1280" height="1148" loading="lazy" alt="Proofroom design system, components. Actions, tags, statuses and review patterns."></div>
+            <figcaption>Actions, tags, statuses and review patterns. <a href="img/ds-components.webp">Open full size</a></figcaption>
+          </figure>
+          <figure class="ds-panel p-assist">
+            <div class="ds-scroll" tabindex="0"><img src="img/ds-assist.webp" width="1536" height="1206" loading="lazy" alt="Proofroom design system, assist and mobile. Version comparison, the three tag correction states, and how review moves to the phone."></div>
+            <figcaption>Version comparison, the three tag correction states, and how review moves to the phone. <a href="img/ds-assist.webp">Open full size</a></figcaption>
+          </figure>
         </div>
       </section>
 
@@ -187,5 +210,6 @@
   </div>
   <script src="proofroom/js/proofroom-embed.js" defer></script>
   <script src="pen.js" defer></script>
+  <script src="reveal.js" defer></script>
 </body>
 </html>
